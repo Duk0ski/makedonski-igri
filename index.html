@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="mk" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Македонски игри</title>
+<meta name="description" content="Судоку и крстозбор на македонски: градови, реки, планини, езера, историски личности и јадења.">
+<meta name="theme-color" content="#E4E7E1" id="metaTheme">
+<meta property="og:title" content="Македонски игри — судоку и крстозбор">
+<meta property="og:description" content="Судоку со македонски теми и крстозбор со речиси 300 зборови. Бесплатно, во прелистувачот.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://duk0ski.github.io/makedonski-igri/">
+<meta property="og:image" content="https://duk0ski.github.io/makedonski-igri/assets/screenshots/pocetna.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141A20'/%3E%3Cg fill='%23D4A64F'%3E%3Ccircle cx='16' cy='16' r='4.6'/%3E%3Cpath d='M15.1 9.8h1.8l2.5-7.3h-6.8z'/%3E%3Cpath d='M15.1 9.8h1.8l2.5-7.3h-6.8z' transform='rotate(45 16 16)'/%3E%3Cpath d='M15.1 9.8h1.8l2.5-7.3h-6.8z' transform='rotate(90 16 16)'/%3E%3Cpath d='M15.1 9.8h1.8l2.5-7.3h-6.8z' transform='rotate(135 16 16)'/%3E%3Cpath d='M15.1 9.8h1.8l2.5-7.3h-6.8z' transform='rotate(180 16 16)'/%3E%3Cpath d='M15.1 9.8h1.8l2.5-7.3h-6.8z' transform='rotate(225 16 16)'/%3E%3Cpath d='M15.1 9.8h1.8l2.5-7.3h-6.8z' transform='rotate(270 16 16)'/%3E%3Cpath d='M15.1 9.8h1.8l2.5-7.3h-6.8z' transform='rotate(315 16 16)'/%3E%3C/g%3E%3C/svg%3E">
+<script>
+/* Темата се поставува пред првото исцртување, за да нема трепкање. */
+(function(){var t;try{t=(JSON.parse(localStorage.getItem("mk-igri-v1"))||{}).theme}catch(e){}
+if(!t)t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+document.documentElement.setAttribute("data-theme",t);})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Commissioner:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Палета: студен варовник и месинг, со тонови позајмени од
+   природните бои на македонски килим.
+   ============================================================ */
+:root{
+  --ground:#E4E7E1; --panel:#F8F9F6; --panel-2:#EEF1EC;
+  --ink:#1A2129; --muted:#5D6770;
+  --rule:#C6CCC4; --rule-strong:#7C8880;
+  --brass:#8C6D2F; --brass-soft:rgba(140,109,47,.14); --indigo:#2B4A6F; --red:#9E2A30;
+  --glow:rgba(140,109,47,.13);
+  --given-bg:rgba(26,33,41,.055);
+  --sel:rgba(140,109,47,.28); --peer:rgba(140,109,47,.085);
+  --match:rgba(43,74,111,.14); --bad:rgba(158,42,48,.22);
+  --shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 14px 34px -18px rgba(26,33,41,.55);
+  --dock-shadow:0 -14px 30px -20px rgba(26,33,41,.6);
+  --v1:#9E2A30; --v2:#1F6E68; --v3:#8E6A12; --v4:#3C4E96;
+  --v5:#3C6B37; --v6:#6F3C74; --v7:#A85A22; --v8:#26648E; --v9:#5C5A50;
+  --dock:0px;
+}
+[data-theme="dark"]{
+  --ground:#141A20; --panel:#1C242C; --panel-2:#222B34;
+  --ink:#E6EAE6; --muted:#8E9A94;
+  --rule:#303B44; --rule-strong:#66757E;
+  --brass:#C79A47; --brass-soft:rgba(199,154,71,.16); --indigo:#7BA6D0; --red:#D9686E;
+  --glow:rgba(199,154,71,.09);
+  --given-bg:rgba(255,255,255,.05);
+  --sel:rgba(199,154,71,.30); --peer:rgba(199,154,71,.09);
+  --match:rgba(123,166,208,.17); --bad:rgba(214,90,86,.26);
+  --shadow:0 1px 0 rgba(255,255,255,.05) inset, 0 18px 40px -22px #000;
+  --dock-shadow:0 -14px 30px -18px #000;
+  --v1:#E0757A; --v2:#4FBBB0; --v3:#D9AE4A; --v4:#8D9BE4;
+  --v5:#79BE72; --v6:#C48CCA; --v7:#E59A5A; --v8:#69AEDA; --v9:#AEB0A2;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{
+  margin:0;min-height:100vh;background:var(--ground);color:var(--ink);
+  background-image:radial-gradient(1100px 480px at 50% -180px,var(--glow),transparent 70%);
+  background-repeat:no-repeat;
+  font-family:"Commissioner",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%;
+  -webkit-tap-highlight-color:transparent;
+  padding-bottom:var(--dock);
+  transition:background-color .25s ease,color .25s ease;
+}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;touch-action:manipulation}
+a{color:inherit}
+:focus-visible{outline:2.5px solid var(--brass);outline-offset:2px;border-radius:3px}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1080px;margin:0 auto;padding:16px max(18px,env(safe-area-inset-right)) 40px max(18px,env(safe-area-inset-left))}
+
+/* ---------- заглавие ---------- */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:4px 0 12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.sun{width:34px;height:34px;color:var(--brass);flex:none;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.brand:hover .sun{transform:rotate(45deg)}
+.mark{font-family:"Alegreya",Georgia,serif;font-weight:700;font-size:28px;line-height:1;margin:0;letter-spacing:-.01em}
+.mark span{color:var(--brass)}
+.tagline{color:var(--muted);font-size:13.5px;margin:0;flex:1 1 200px}
+.top-actions{display:flex;gap:8px;margin-left:auto}
+.pillbtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--rule);border-radius:999px;
+  padding:7px 14px;min-height:38px;font-size:13px;color:var(--muted);background:var(--panel);text-decoration:none}
+.pillbtn:hover{border-color:var(--rule-strong);color:var(--ink)}
+.pillbtn .ic{width:16px;height:16px}
+/* везена лента */
+.band{height:16px;margin:0 0 18px;border-block:1px solid var(--rule);background-color:var(--panel-2);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cpath d='M12 1l5 5-5 5-5-5z' fill='%239E2A30'/%3E%3Cpath d='M12 4l2 2-2 2-2-2z' fill='%23F3E3BF'/%3E%3Cpath d='M0 3l3 3-3 3zM24 3l-3 3 3 3z' fill='%23B08A3E'/%3E%3C/svg%3E");
+  background-repeat:repeat-x;background-position:center;background-size:24px 12px;border-radius:2px}
+
+/* ---------- јазичиња ---------- */
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--rule);margin-bottom:16px}
+.tab{padding:9px 18px;font-size:15px;font-weight:600;color:var(--muted);border-bottom:2.5px solid transparent;margin-bottom:-1px}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--brass)}
+
+/* ---------- контроли ---------- */
+.setup{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-bottom:16px;
+  background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:12px 14px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field > span{font-size:12px;color:var(--muted);font-weight:500}
+select{font:inherit;font-size:14.5px;background:var(--panel-2);color:var(--ink);
+  border:1px solid var(--rule);border-radius:8px;padding:8px 11px;min-width:172px;cursor:pointer}
+select:hover{border-color:var(--rule-strong)}
+.start{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--brass);color:#fff;border-radius:8px;padding:9px 18px;
+  font-weight:600;font-size:14.5px;box-shadow:0 6px 16px -9px var(--brass);text-decoration:none;min-height:40px}
+[data-theme="dark"] .start{color:#161C22}
+.start:hover{filter:brightness(1.07)}
+.start:active{transform:translateY(1px)}
+.ghost{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:14px;text-decoration:none;padding:6px 10px;border-radius:8px}
+.ghost:hover{color:var(--ink);background:var(--panel-2)}
+
+.stage{display:grid;grid-template-columns:minmax(0,600px) 300px;gap:28px;align-items:start;justify-content:center}
+@media (max-width:900px){.stage{grid-template-columns:minmax(0,600px);gap:18px}}
+
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-size:13.5px;color:var(--muted)}
+.clock{font-variant-numeric:tabular-nums;font-weight:600;font-size:19px;color:var(--ink);min-width:3.2em}
+.pill{border:1px solid var(--rule);border-radius:999px;padding:3px 11px;font-size:12.5px;color:var(--muted);background:var(--panel);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+.bar .right{margin-left:auto;display:flex;gap:8px}
+.mini{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);border-radius:8px;padding:6px 12px;font-size:13.5px;background:var(--panel);color:var(--muted);min-height:36px}
+.mini:hover{border-color:var(--rule-strong);color:var(--ink)}
+.mini .ic{width:15px;height:15px}
+.mini:disabled{opacity:.45;cursor:default;border-color:var(--rule);color:var(--muted)}
+
+/* ---------- судоку ---------- */
+.board-shell{position:relative;container-type:inline-size}
+.board{display:grid;grid-template-columns:repeat(9,1fr);width:100%;aspect-ratio:1;
+  background:var(--panel);border:2.5px solid var(--rule-strong);border-radius:6px;
+  box-shadow:var(--shadow);overflow:hidden}
+.cell{position:relative;display:flex;align-items:center;justify-content:center;
+  border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  font-weight:500;font-size:14px;font-size:clamp(10px,3.4cqi,23px);letter-spacing:-.01em;padding:0;
+  transition:background .09s linear}
+.cell:nth-child(9n){border-right:none}
+.cell:nth-child(n+73){border-bottom:none}
+.cell.br{border-right:2.5px solid var(--rule-strong)}
+.cell.bb{border-bottom:2.5px solid var(--rule-strong)}
+.cell.given{background:var(--given-bg);font-weight:700}
+.cell.peer{background:var(--peer)}
+.cell.match{background:var(--match)}
+.cell.sel{background:var(--sel);box-shadow:inset 0 0 0 2px var(--brass)}
+.cell.bad{background:var(--bad)}
+.cell.hint::after{content:"";position:absolute;top:3px;right:3px;width:5px;height:5px;border-radius:50%;background:var(--brass)}
+.cell.pop{animation:pop .22s ease-out}
+@keyframes pop{0%{transform:scale(.82)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+.v1{color:var(--v1)}.v2{color:var(--v2)}.v3{color:var(--v3)}
+.v4{color:var(--v4)}.v5{color:var(--v5)}.v6{color:var(--v6)}
+.v7{color:var(--v7)}.v8{color:var(--v8)}.v9{color:var(--v9)}
+.notes{align-self:stretch;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);width:100%;height:100%;padding:2px}
+.notes i{display:flex;align-items:center;justify-content:center;font-style:normal;
+  font-size:7px;font-size:clamp(6px,1.35cqi,11px);font-weight:600;opacity:.75}
+
+.veil{position:absolute;inset:0;display:none;align-items:center;justify-content:center;z-index:2;
+  flex-direction:column;gap:12px;background:var(--panel);border-radius:6px;text-align:center;padding:22px;overflow:auto}
+.veil.on{display:flex;animation:fade .2s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.veil p{margin:0;color:var(--muted);font-size:14.5px;max-width:36ch}
+.veil .small{font-size:13px}
+.veil h2{font-family:"Alegreya",Georgia,serif;font-size:28px;margin:0;font-weight:700;line-height:1.1}
+.veil .score{font-variant-numeric:tabular-nums;font-size:42px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.veil .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+.sunmark{width:48px;height:48px;color:var(--brass);animation:spin 14s linear infinite}
+.badge{display:inline-block;background:var(--red);color:#fff;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700;letter-spacing:.04em}
+[data-theme="dark"] .badge{color:#1A1012}
+.spinner{width:30px;height:30px;border:3px solid var(--rule);border-top-color:var(--brass);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.tray{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:14px;box-shadow:var(--shadow)}
+.tray h2{font-family:"Alegreya",Georgia,serif;font-weight:700;font-size:20px;margin:0 0 2px}
+.tray .sub{font-size:12.5px;color:var(--muted);margin:0 0 12px;min-height:1.5em}
+.tray .sub b{color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.tile{position:relative;border:1px solid var(--rule);border-radius:8px;padding:8px 4px 7px;text-align:center;
+  background:var(--panel-2);transition:border-color .12s,transform .06s,opacity .2s;
+  min-height:62px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.tile:hover{border-color:currentColor}
+.tile:active{transform:translateY(1px)}
+.tile.cur{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor;background:var(--panel)}
+.tile .ab{font-weight:700;font-size:15px;letter-spacing:.02em}
+.tile .fl{font-size:9.5px;color:var(--muted);line-height:1.25;overflow:hidden;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tile .cnt{position:absolute;top:3px;right:6px;font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tile.done{opacity:.32}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
+.act{border:1px solid var(--rule);border-radius:8px;padding:9px 6px;font-size:13.5px;min-height:42px;
+  color:var(--muted);background:var(--panel-2);display:flex;align-items:center;justify-content:center;gap:7px}
+.act:hover{border-color:var(--rule-strong);color:var(--ink)}
+.act.on{background:var(--brass);color:#fff;border-color:var(--brass)}
+[data-theme="dark"] .act.on{color:#161C22}
+.act .ic{width:16px;height:16px}
+.act .n{font-size:11.5px;opacity:.75;font-variant-numeric:tabular-nums;margin-left:3px}
+
+/* ---------- крстозбор ---------- */
+.xmain{display:flex;flex-direction:column}
+.xmain .bar{order:1}
+.xdock{display:contents}
+.cluebar{order:2;display:flex;align-items:stretch;gap:4px;background:var(--panel);border:1px solid var(--rule);
+  border-left:3px solid var(--brass);border-radius:8px;margin-bottom:12px;min-height:56px;padding:4px}
+.cl-main{flex:1;min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:2px 10px;padding:6px 8px;font-size:14.5px;cursor:pointer;border-radius:6px}
+.cl-main:hover{background:var(--panel-2)}
+.cl-main b{color:var(--brass);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cl-main em{font-style:normal;color:var(--muted);font-size:12px;white-space:nowrap;border:1px solid var(--rule);border-radius:999px;padding:0 8px}
+.cl-nav{flex:none;width:38px;border-radius:6px;color:var(--muted);display:grid;place-items:center}
+.cl-nav:hover{background:var(--panel-2);color:var(--ink)}
+.xwrap{order:3;padding:2px}
+.xboard{display:grid;width:100%;aspect-ratio:1;gap:0;--n:13}
+.xc{position:relative;background:var(--panel);padding:0;
+  outline:1px solid var(--rule);outline-offset:-1px;
+  display:flex;align-items:center;justify-content:center;font-weight:600;
+  font-size:14px;font-size:calc(100cqi / var(--n) * .5);
+  transition:background .09s linear}
+.xb{background:transparent;border:none}
+.xc .num{position:absolute;top:1px;left:2px;font-weight:500;color:var(--muted);line-height:1;pointer-events:none;
+  font-size:8px;font-size:max(6.5px,calc(100cqi / var(--n) * .26))}
+.xc.ent{background:var(--peer)}
+.xc.cur{background:var(--sel);box-shadow:inset 0 0 0 2px var(--brass)}
+.xc.wrong{background:var(--bad)}
+.xc.rev{color:var(--brass)}
+
+.keys{order:4;display:grid;grid-template-columns:repeat(11,1fr);gap:5px;margin-top:14px}
+.key{border:1px solid var(--rule);border-radius:7px;background:var(--panel);box-shadow:0 1.5px 0 var(--rule);
+  height:44px;padding:0;font-size:16px;font-weight:600;display:grid;place-items:center}
+.key:hover{border-color:var(--rule-strong)}
+.key:active{background:var(--brass-soft);transform:translateY(1px);box-shadow:none}
+.key.wide{grid-column:span 2;color:var(--muted)}
+@media (hover:hover) and (pointer:fine){.keys{display:none}}
+
+.clues{position:relative;background:var(--panel);border:1px solid var(--rule);border-radius:12px;
+  padding:14px;box-shadow:var(--shadow);max-height:560px;overflow:auto;margin-top:14px}
+.clues h3{font-family:"Alegreya",Georgia,serif;font-size:17px;margin:0 0 8px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline}
+.clues h3 small{font-family:"Commissioner",sans-serif;font-size:12px;color:var(--muted);font-weight:500}
+.clues h3+ol{margin-bottom:18px}
+.clues ol{list-style:none;margin:0;padding:0;font-size:13.5px}
+.clues li{display:flex;gap:8px;padding:6px 7px;border-radius:6px;cursor:pointer;line-height:1.4}
+.clues li:hover{background:var(--panel-2)}
+.clues li.on{background:var(--brass-soft);color:var(--ink)}
+.clues li.solved{opacity:.45}
+.clues li.solved span{text-decoration:line-through;text-decoration-color:var(--rule-strong)}
+.clues li b{color:var(--brass);font-weight:700;font-variant-numeric:tabular-nums;min-width:20px}
+.clues .len{color:var(--muted);font-size:12px;white-space:nowrap}
+
+details.help{margin-top:16px;border-top:1px solid var(--rule);padding-top:14px;font-size:14px;color:var(--muted)}
+details.help summary{cursor:pointer;color:var(--ink);font-weight:600;font-size:14.5px}
+details.help ul{margin:10px 0 0;padding-left:18px}
+details.help li{margin-bottom:5px}
+kbd{font-family:inherit;font-size:12px;border:1px solid var(--rule);border-bottom-width:2px;
+  border-radius:4px;padding:1px 5px;background:var(--panel);color:var(--ink)}
+
+.toast{position:fixed;left:50%;bottom:calc(var(--dock) + 22px);transform:translateX(-50%) translateY(14px);
+  background:var(--ink);color:var(--panel);padding:9px 17px;border-radius:999px;max-width:calc(100vw - 32px);text-align:center;
+  font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+.confetti i{position:absolute;top:-14px;width:8px;height:13px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),108vh) rotate(var(--r));opacity:.6}}
+
+/* ---------- почетна ---------- */
+.home{padding:22px 0 6px}
+.home-intro{text-align:center;max-width:690px;margin:0 auto 28px}
+.home-kicker{display:inline-block;color:var(--brass);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
+.home h2{font-family:"Alegreya",Georgia,serif;font-size:clamp(32px,5vw,54px);line-height:1.06;letter-spacing:-.025em;margin:0 0 13px}
+.home-intro p{color:var(--muted);font-size:16px;margin:0}
+.stats{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+.stat{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--rule);background:var(--panel);border-radius:999px;padding:5px 13px;font-size:13px;color:var(--muted)}
+.stat b{color:var(--ink);font-variant-numeric:tabular-nums}
+.game-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:900px;margin:0 auto}
+.game-card{display:flex;flex-direction:column;overflow:hidden;text-decoration:none;border:1px solid var(--rule);border-radius:16px;
+  background:var(--panel);box-shadow:var(--shadow);transition:transform .18s,border-color .18s}
+.game-card:hover{transform:translateY(-4px);border-color:var(--brass)}
+.card-art{height:210px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.sudoku-art{background:radial-gradient(circle at 80% 15%,#d5e5db 0,transparent 34%),linear-gradient(135deg,#dce8e1,#b8cfc5)}
+.cross-art{background:radial-gradient(circle at 18% 20%,#f4dfb4 0,transparent 35%),linear-gradient(135deg,#f2e5c9,#d9c59e)}
+[data-theme="dark"] .sudoku-art{background:radial-gradient(circle at 80% 15%,#2f4a42 0,transparent 40%),linear-gradient(135deg,#1e302b,#2c4740)}
+[data-theme="dark"] .cross-art{background:radial-gradient(circle at 18% 20%,#4a3c22 0,transparent 40%),linear-gradient(135deg,#2e2718,#46391f)}
+.art-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:9px;background:#f9fbf8;border:2px solid #2b4a6f;border-radius:9px;
+  box-shadow:0 18px 35px #1a212933;transform:rotate(-5deg);transition:transform .3s}
+.game-card:hover .art-grid{transform:rotate(-2deg) scale(1.04)}
+.art-grid span{width:38px;height:38px;display:grid;place-items:center;background:#e7eee9;color:#23476a;font-weight:700;border-radius:3px;font-size:20px}
+.art-grid span:nth-child(2n){background:#d4e2da}.art-grid span:nth-child(5){background:#2b4a6f;color:white}
+.cross-art .art-grid{grid-template-columns:repeat(5,34px);gap:3px;padding:7px;transform:rotate(4deg);border-color:#8c6d2f}
+.game-card:hover .cross-art .art-grid{transform:rotate(1deg) scale(1.04)}
+.cross-art .art-grid span{width:34px;height:34px;font-size:16px;background:#fff9ec;color:#72531f}
+.cross-art .art-grid span:nth-child(3n){background:#8c6d2f;color:#fff}
+.card-copy{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.card-copy h3{font-family:"Alegreya",Georgia,serif;font-size:27px;margin:0 0 6px}
+.card-copy p{color:var(--muted);font-size:14px;margin:0 0 14px}
+.bests{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:3px 16px;margin:auto 0 16px;font-size:12.5px;color:var(--muted);
+  border-top:1px dashed var(--rule);padding-top:10px}
+.bests div{display:flex;justify-content:space-between;gap:8px}
+.bests b{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:600}
+.bests .cap{grid-column:1/-1;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);font-weight:700}
+.card-cta{align-self:flex-start;display:inline-flex;align-items:center;gap:9px;background:var(--brass);color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;font-size:14px}
+[data-theme="dark"] .card-cta{color:#161C22}
+.card-cta .arr{transition:transform .18s}
+.game-card:hover .card-cta .arr{transform:translateX(4px)}
+.cross-card .card-cta{background:var(--indigo)}
+.features{list-style:none;padding:0;margin:26px auto 0;max-width:900px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.features li{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;font-size:13.5px;color:var(--muted);display:flex;gap:12px;align-items:center;line-height:1.4}
+.features b{font-family:"Alegreya",Georgia,serif;font-size:30px;color:var(--brass);line-height:1;min-width:46px;text-align:center}
+.home-foot{text-align:center;color:var(--muted);font-size:12.5px;margin:22px 0 0}
+.foot{margin-top:34px;padding-top:14px;border-top:1px solid var(--rule);text-align:center;font-size:12px;color:var(--muted)}
+
+@media (max-width:900px){
+  .clues{max-height:none}
+}
+
+/* ============================================================
+   Телефон: контролите се закачуваат на дното на екранот,
+   за таблата и плочките/тастатурата да се гледаат заедно.
+   ============================================================ */
+@media (max-width:760px){
+  .wrap{padding:10px max(12px,env(safe-area-inset-right)) 24px max(12px,env(safe-area-inset-left))}
+  .top{gap:10px;padding-bottom:10px}
+  .mark{font-size:22px}
+  .sun{width:28px;height:28px}
+  .tagline,.btn-label{display:none}
+  .pillbtn{padding:0;width:38px;height:38px}
+  .band{margin-bottom:12px;height:14px}
+  .tabs{margin-bottom:10px}
+  .tab{flex:1;text-align:center;padding:10px 8px}
+  .setup{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;padding:9px 10px;margin-bottom:10px;border-radius:10px}
+  .field>span{font-size:11px}
+  select{min-width:0;width:100%;font-size:16px;padding:7px 8px}
+  .start{padding:9px 13px}
+  .bar{margin-bottom:8px;gap:7px}
+  .clock{font-size:17px}
+  .pill{max-width:31vw}
+  .mini{padding:5px 10px;min-height:34px}
+  .stage{gap:14px}
+
+  /* судоку: плочките во фиксен док */
+  #stray{position:fixed;left:0;right:0;bottom:0;z-index:30;border-radius:16px 16px 0 0;border:none;border-top:1px solid var(--rule);
+    padding:8px max(10px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
+    box-shadow:var(--dock-shadow)}
+  #stray h2{display:none}
+  #stray .sub{text-align:center;margin:0 0 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}
+  #stray .tiles{grid-template-columns:repeat(9,1fr);gap:4px}
+  #stray .tile{min-height:44px;padding:0;border-radius:7px}
+  #stray .tile .fl,#stray .tile .cnt{display:none}
+  #stray .tile .ab{font-size:12px;letter-spacing:-.02em}
+  #stray .acts{grid-template-columns:repeat(4,1fr);gap:5px;margin-top:7px}
+  #stray .act{padding:5px 2px;font-size:11.5px;flex-direction:column;gap:1px;min-height:46px}
+  #stray .act .n{margin-left:2px}
+
+  /* крстозбор: прашањето и тастатурата во фиксен док */
+  .xdock{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--panel);
+    border-top:1px solid var(--rule);border-radius:16px 16px 0 0;box-shadow:var(--dock-shadow);
+    padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+  .xdock .cluebar{margin:0;min-height:50px;border-radius:10px;background:var(--panel-2)}
+  .xdock .cl-main{font-size:14px;line-height:1.3}
+  .xdock .keys{margin-top:8px;gap:4px}
+  .key{height:42px;font-size:15px;border-radius:6px}
+  .tools .acts{margin-top:0}
+  .clues{margin-top:12px}
+
+  .veil{gap:8px;padding:14px}
+  .veil h2{font-size:23px}
+  .veil .score{font-size:34px}
+  .veil p{font-size:13.5px}
+  .sunmark{width:36px;height:36px}
+
+  .home{padding-top:10px}
+  .home-intro{margin-bottom:20px}
+  .home-intro p{font-size:15px}
+  .game-cards{grid-template-columns:1fr;gap:14px}
+  .card-art{height:150px}
+  .art-grid span{width:30px;height:30px;font-size:16px}
+  .cross-art .art-grid{grid-template-columns:repeat(5,27px)}
+  .cross-art .art-grid span{width:27px;height:27px;font-size:13px}
+  .card-copy{padding:16px 18px 18px}
+  .card-copy h3{font-size:24px}
+  .features{grid-template-columns:1fr;gap:8px;margin-top:18px}
+  .features li{padding:10px 14px}
+  .features b{font-size:24px}
+}
+@media (max-width:400px){
+  .start .lbl{display:none}
+  .start{padding:9px 12px}
+  #stray .tile .ab{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<!-- икони -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="sunmk" viewBox="0 0 32 32"><g fill="currentColor" stroke="none">
+      <circle cx="16" cy="16" r="4.6"/>
+      <path d="M15.1 9.8h1.8l2.5-8.3h-6.8z"/><path d="M15.1 9.8h1.8l2.5-8.3h-6.8z" transform="rotate(45 16 16)"/>
+      <path d="M15.1 9.8h1.8l2.5-8.3h-6.8z" transform="rotate(90 16 16)"/><path d="M15.1 9.8h1.8l2.5-8.3h-6.8z" transform="rotate(135 16 16)"/>
+      <path d="M15.1 9.8h1.8l2.5-8.3h-6.8z" transform="rotate(180 16 16)"/><path d="M15.1 9.8h1.8l2.5-8.3h-6.8z" transform="rotate(225 16 16)"/>
+      <path d="M15.1 9.8h1.8l2.5-8.3h-6.8z" transform="rotate(270 16 16)"/><path d="M15.1 9.8h1.8l2.5-8.3h-6.8z" transform="rotate(315 16 16)"/>
+    </g></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+    <symbol id="i-erase" viewBox="0 0 24 24"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><path d="M18 9l-6 6M12 9l6 6"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-letter" viewBox="0 0 24 24"><path d="M5 20l6-16h2l6 16M8 14h8"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+  <header class="top">
+    <a class="brand" href="#" aria-label="Почетна страница">
+      <svg class="sun" aria-hidden="true"><use href="#sunmk"/></svg>
+      <h1 class="mark" id="wordmark"></h1>
+    </a>
+    <p class="tagline">Судоку и крстозбор со македонски содржини.</p>
+    <div class="top-actions">
+      <a class="pillbtn" id="homeBtn" href="#" hidden aria-label="Почетна"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span class="btn-label">Почетна</span></a>
+      <button class="pillbtn" id="theme" aria-label="Смени тема"><svg class="ic" aria-hidden="true"><use id="themeIc" href="#i-moon"/></svg><span class="btn-label" id="themeLbl">Темна тема</span></button>
+    </div>
+  </header>
+  <div class="band" aria-hidden="true"></div>
+
+  <!-- ================= ПОЧЕТНА ================= -->
+  <section class="home" id="homePage">
+    <div class="home-intro">
+      <span class="home-kicker">Мала пауза за мозокот</span>
+      <h2>Избери игра.<br>Предизвикај се.</h2>
+      <p>Опушти се со судоку или провери го своето знаење во македонски крстозбор. Реши ја загатката и види колку брзо ќе успееш!</p>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="game-cards">
+      <a class="game-card" href="#sudoku" id="chooseSudoku">
+        <div class="card-art sudoku-art" aria-hidden="true"><div class="art-grid">
+          <span>7</span><span>2</span><span>·</span><span>·</span><span>9</span><span>4</span><span>3</span><span>·</span><span>8</span>
+        </div></div>
+        <div class="card-copy">
+          <h3>Судоку</h3>
+          <p>Логика, концентрација и македонски теми. Избери тежина и пополни ја целата табла.</p>
+          <div class="bests" id="bestS"></div>
+          <span class="card-cta"><span id="ctaS">Играј судоку</span><span class="arr" aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <a class="game-card cross-card" href="#krstozbor" id="chooseCross">
+        <div class="card-art cross-art" aria-hidden="true"><div class="art-grid">
+          <span>Г</span><span>Р</span><span>А</span><span>Д</span><span>О</span><span>·</span><span>Е</span><span>З</span><span>Е</span><span>Р</span><span>М</span><span>А</span><span>К</span><span>·</span><span>·</span><span>П</span><span>Л</span><span>А</span><span>Н</span><span>И</span><span>·</span><span>О</span><span>Х</span><span>Р</span><span>И</span>
+        </div></div>
+        <div class="card-copy">
+          <h3>Крстозбор</h3>
+          <p>Откривај зборови преку прашања за Македонија, природата и секојдневниот живот.</p>
+          <div class="bests" id="bestX"></div>
+          <span class="card-cta"><span id="ctaX">Играј крстозбор</span><span class="arr" aria-hidden="true">→</span></span>
+        </div>
+      </a>
+    </div>
+    <ul class="features">
+      <li><b id="catCount">6</b><span>теми за судоку — од градови и реки до јадења</span></li>
+      <li><b id="wordCount">300</b><span>зборови и прашања во крстозборот</span></li>
+      <li><b>∞</b><span>нови табли — секоја игра се составува наново</span></li>
+    </ul>
+    <p class="home-foot">Рекордите се чуваат само на овој уред и се бележат кога играш без совети.</p>
+  </section>
+
+  <nav class="tabs" id="gameTabs" role="tablist" hidden>
+    <button class="tab" id="tab-s" role="tab" aria-selected="true" aria-controls="game-s">Судоку</button>
+    <button class="tab" id="tab-x" role="tab" aria-selected="false" aria-controls="game-x">Крстозбор</button>
+  </nav>
+
+  <!-- ================= СУДОКУ ================= -->
+  <section id="game-s" role="tabpanel" aria-labelledby="tab-s" hidden>
+    <div class="setup">
+      <label class="field"><span>Тема</span><select id="cat"></select></label>
+      <label class="field"><span>Тежина</span>
+        <select id="diff">
+          <option value="lesno">Лесно</option>
+          <option value="sredno" selected>Средно</option>
+          <option value="tesko">Тешко</option>
+          <option value="majstor">Мајсторско</option>
+        </select>
+      </label>
+      <button class="start" id="newSudoku" aria-label="Нова игра"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg><span class="lbl">Нова игра</span></button>
+    </div>
+
+    <div class="stage">
+      <section>
+        <div class="bar">
+          <span class="clock" id="sclock" aria-label="Време">0:00</span>
+          <span class="pill" id="pillCat">—</span>
+          <span class="pill" id="pillDiff">—</span>
+          <span class="right"><button class="mini" id="spause"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg><span class="lbl">Пауза</span></button></span>
+        </div>
+        <div class="board-shell">
+          <div class="board" id="sboard" role="group" aria-label="Табла за судоку"></div>
+          <div class="veil" id="sveil" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <aside>
+        <div class="tray" id="stray">
+          <h2 id="trayTitle">Плочки</h2>
+          <p class="sub" id="trayInfo">Избери поле, па избери плочка.</p>
+          <div class="tiles" id="tiles"></div>
+          <div class="acts">
+            <button class="act" id="sNotes" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg><span>Белешки</span></button>
+            <button class="act" id="sErase"><svg class="ic" aria-hidden="true"><use href="#i-erase"/></svg><span>Избриши</span></button>
+            <button class="act" id="sUndo"><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg><span>Врати</span></button>
+            <button class="act" id="sHint"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg><span>Совет<span class="n" id="hintN">3</span></span></button>
+          </div>
+        </div>
+        <details class="help">
+          <summary>Како се игра</summary>
+          <ul>
+            <li>Секој ред, секоја колона и секој квадрат 3×3 ги содржи сите девет поими, секој по еднаш.</li>
+            <li>Полето покажува кратенка од три букви; целото име стои на плочката и над плочките кога ќе избереш поле.</li>
+            <li>Со <b>Белешки</b> запишуваш можни поими во полето, без да го пополниш.</li>
+            <li>На тастатура: <kbd>1</kbd>–<kbd>9</kbd> внесуваат поим, стрелките го поместуваат изборот, <kbd>Backspace</kbd> брише, <kbd>N</kbd> ги вклучува белешките, <kbd>Esc</kbd> го откажува изборот, <kbd>Space</kbd> паузира.</li>
+          </ul>
+        </details>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= КРСТОЗБОР ================= -->
+  <section id="game-x" role="tabpanel" aria-labelledby="tab-x" hidden>
+    <div class="setup">
+      <label class="field"><span>Тема</span>
+        <select id="xtopic">
+          <option value="site" selected>Сите теми</option>
+          <option value="mk">Македонија</option>
+          <option value="pri">Природа</option>
+          <option value="ziv">Секојдневен живот</option>
+        </select>
+      </label>
+      <label class="field"><span>Големина</span>
+        <select id="xsize">
+          <option value="11">Мал</option>
+          <option value="13" selected>Среден</option>
+          <option value="15">Голем</option>
+        </select>
+      </label>
+      <button class="start" id="newCross" aria-label="Нова игра"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg><span class="lbl">Нова игра</span></button>
+    </div>
+
+    <div class="stage">
+      <section class="xmain">
+        <div class="bar">
+          <span class="clock" id="xclock" aria-label="Време">0:00</span>
+          <span class="pill" id="pillTopic">—</span>
+          <span class="pill" id="pillWords">—</span>
+          <span class="right"><button class="mini" id="xpause"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg><span class="lbl">Пауза</span></button></span>
+        </div>
+        <div class="xdock" id="xdock">
+          <div class="cluebar" id="cluebar">
+            <button class="cl-nav" id="cluePrev" aria-label="Претходно прашање"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button>
+            <div class="cl-main" id="clueMain" aria-live="polite" title="Допри за да го смениш правецот">
+              <b id="clueNo">—</b><em id="clueDir" hidden></em><span id="clueTxt">Избери поле или прашање.</span>
+            </div>
+            <button class="cl-nav" id="clueNext" aria-label="Следно прашање"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
+          </div>
+          <div class="keys" id="keys"></div>
+        </div>
+        <div class="board-shell xwrap">
+          <div class="xboard" id="xboard" role="group" aria-label="Табла за крстозбор"></div>
+          <div class="veil" id="xveil" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <aside>
+        <div class="tray tools">
+          <div class="acts" style="margin-top:0">
+            <button class="act" id="xCheck"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Провери</span></button>
+            <button class="act" id="xErase"><svg class="ic" aria-hidden="true"><use href="#i-erase"/></svg><span>Избриши</span></button>
+            <button class="act" id="xLetter"><svg class="ic" aria-hidden="true"><use href="#i-letter"/></svg><span>Откриј буква</span></button>
+            <button class="act" id="xWord"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><span>Откриј збор</span></button>
+          </div>
+        </div>
+        <div class="clues" id="clues">
+          <h3>Водорамно <small id="cntA"></small></h3><ol id="listA"></ol>
+          <h3>Исправено <small id="cntD"></small></h3><ol id="listD"></ol>
+        </div>
+        <details class="help">
+          <summary>Како се игра</summary>
+          <ul>
+            <li>Пиши со тастатурата или со копчињата на екранот.</li>
+            <li>Нема кирилица на тастатурата? Пиши по македонскиот распоред: <kbd>Q</kbd>=Љ, <kbd>W</kbd>=Њ, <kbd>Y</kbd>=Ѕ, <kbd>X</kbd>=Џ, <kbd>[</kbd>=Ш, <kbd>]</kbd>=Ѓ, <kbd>;</kbd>=Ч, <kbd>'</kbd>=Ќ, <kbd>\</kbd>=Ж.</li>
+            <li>Повторен допир на истото поле (или допир на прашањето) го менува правецот меѓу водорамно и исправено.</li>
+            <li><kbd>Tab</kbd> или <kbd>Enter</kbd> води до следното прашање, <kbd>Shift</kbd>+<kbd>Tab</kbd> до претходното, <kbd>Space</kbd> го менува правецот, <kbd>Backspace</kbd> брише наназад.</li>
+          </ul>
+        </details>
+      </aside>
+    </div>
+  </section>
+
+  <footer class="foot">Македонски игри · за љубителите на главоломки и на македонскиот јазик</footer>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* Речник: [збор, прашање, тема]  теми: mk, pri, ziv */
+const BANK=[
+["СКОПЈЕ","Главен град на Македонија","mk"],
+["ОХРИД","Град на брегот на најстарото езеро во Европа","mk"],
+["БИТОЛА","Градот на конзулите","mk"],
+["ПРИЛЕП","Град под Марковите кули","mk"],
+["ТЕТОВО","Град во подножјето на Шар Планина","mk"],
+["ВЕЛЕС","Град на Вардар, роден крај на Рацин","mk"],
+["ШТИП","Најголем град во источниот дел на земјава","mk"],
+["СТРУГА","Град каде Црн Дрим истекува од езерото","mk"],
+["КРУШЕВО","Највисоко сместениот град кај нас","mk"],
+["ДЕБАР","Град покрај истоименото езеро, познат по градежни мајстори","mk"],
+["КРАТОВО","Град на мостови и кули, сместен во вулкански кратер","mk"],
+["БЕРОВО","Град во Малешевијата","mk"],
+["КОЧАНИ","Град познат по оризовите полиња","mk"],
+["РЕСЕН","Град во Преспа, познат по јаболката","mk"],
+["КИЧЕВО","Град под планината Бистра","mk"],
+["ГОСТИВАР","Град во јужниот дел на Полог","mk"],
+["КУМАНОВО","Најголем град северно од Скопје","mk"],
+["РАДОВИШ","Град под Плачковица","mk"],
+["НЕГОТИНО","Град во Тиквешијата","mk"],
+["КАВАДАРЦИ","Град околу кој се простираат тиквешките лозја","mk"],
+["ГЕВГЕЛИЈА","Град на јужната граница","mk"],
+["ВЕВЧАНИ","Село прочуено по својот карневал","mk"],
+["ВАРДАР","Најдолгата река во земјава","mk"],
+["БРЕГАЛНИЦА","Најдолга притока на Вардар","mk"],
+["ТРЕСКА","Реката што го издлабила кањонот Матка","mk"],
+["РАДИКА","Река во мавровскиот крај","mk"],
+["ПЧИЊА","Река што се влева во Вардар кај Катланово","mk"],
+["ЛЕПЕНЕЦ","Река што кон Скопје доаѓа од север","mk"],
+["ПЕЛИСТЕР","Врв и национален парк над Битола","mk"],
+["КОРАБ","Највисокиот врв во Македонија","mk"],
+["ГАЛИЧИЦА","Планина меѓу Охридското и Преспанското Езеро","mk"],
+["ЈАКУПИЦА","Планина со врвот Солунска Глава","mk"],
+["ОСОГОВО","Планина над Кочани и Крива Паланка","mk"],
+["БИСТРА","Планина над Мавровското Езеро","mk"],
+["БЕЛАСИЦА","Планина над Струмичко Поле","mk"],
+["ПЛАЧКОВИЦА","Планина меѓу Штип и Радовиш","mk"],
+["ПРЕСПА","Езеро каде што гнездат пеликани","mk"],
+["ДОЈРАН","Езеро каде што рибарите ловеле со помош на корморани","mk"],
+["МАВРОВО","Национален парк и најпознато скијалиште","mk"],
+["МАТКА","Кањон и езеро на прагот на Скопје","mk"],
+["СТРЕЖЕВО","Голема акумулација кај Битола","mk"],
+["ТИКВЕШ","Најголемо виногорје во земјава","mk"],
+["ПОЛОГ","Котлина кај Тетово и Гостивар","mk"],
+["ДЕЛЧЕВ","Гоце, револуционер роден во Кукуш","mk"],
+["ГРУЕВ","Даме, меѓу основачите на ВМРО","mk"],
+["КАРЕВ","Никола, на чело на Крушевската република","mk"],
+["САНДАНСКИ","Јане, револуционер наречен пирински цар","mk"],
+["МИСИРКОВ","Крсте, автор на „За македонцките работи“","mk"],
+["РАЦИН","Кочо, автор на „Бели мугри“","mk"],
+["КЛИМЕНТ","Свети ___ Охридски, ученик на Кирил и Методиј","mk"],
+["НАУМ","Светец и манастир на јужниот брег на Охридското Езеро","mk"],
+["ИЛИНДЕН","Востанието од 1903 година","mk"],
+["ДЕНАР","Македонската валута","mk"],
+["СОБРАНИЕ","Домот во кој се носат законите","mk"],
+["ОРО","Народна игра во круг","mk"],
+["ТЕШКОТО","Прочуено машко оро од западниот крај","mk"],
+["ГАЈДА","Народен инструмент со мев","mk"],
+["КАВАЛ","Народна дувачка свирка","mk"],
+["ЗУРЛА","Пискав инструмент што оди во пар со тапан","mk"],
+["ТАПАН","Голем народен барабан","mk"],
+["ФИЛИГРАН","Занает со тенка сребрена жица","mk"],
+["ДУБОРЕЗ","Резба во дрво, како онаа во Бигорски","mk"],
+["ИКОНА","Насликан лик на светец","mk"],
+["ФРЕСКА","Слика врз свеж малтер, најчесто на ѕидовите во црква","mk"],
+["МАНАСТИР","Место каде живеат монаси","mk"],
+["ЧАРШИЈА","Стариот трговски дел на градот","mk"],
+["КАЛЕ","Тврдина што се издига над Скопје","mk"],
+["АЈВАР","Зимница од печени пиперки","mk"],
+["ЗЕЛНИК","Пита со зелје","mk"],
+["ПАСТРМАЈЛИЈА","Штипски специјалитет со месо врз тесто","mk"],
+["ТУРЛИТАВА","Јадење од повеќе видови зеленчук во рерна","mk"],
+["РАКИЈА","Домашна жестока пијачка","mk"],
+["БУРЕК","Пита што најчесто се јаде за појадок","mk"],
+["БАКЛАВА","Слаткиш со ореви и шербет","mk"],
+["СОНЦЕ","Ѕвездата околу која кружиме","pri"],
+["МЕСЕЧИНА","Ноќно небесно тело што расте и се смалува","pri"],
+["ЅВЕЗДА","Светла точка на ноќното небо","pri"],
+["ОБЛАК","Од него паѓа дождот","pri"],
+["ДОЖД","Вода што паѓа од небото","pri"],
+["СНЕГ","Бел зимски покривач","pri"],
+["ВЕТЕР","Движење на воздухот","pri"],
+["МАГЛА","Облак што легнал врз земјата","pri"],
+["ГРОМ","Татнеж по молња","pri"],
+["МОЛЊА","Светкавица за време на бура","pri"],
+["ЗЕМЈА","Планетата на која живееме","pri"],
+["НЕБО","Она што се шири над нас","pri"],
+["МОРЕ","Голема солена вода","pri"],
+["РЕКА","Тече и се влева во друга вода","pri"],
+["ЕЗЕРО","Вода опкружена со копно","pri"],
+["БРЕГ","Работ на реката или езерото","pri"],
+["ОСТРОВ","Копно опкружено со вода","pri"],
+["БРАН","Издигнување на водената површина","pri"],
+["ПЕСОК","Ситни зрнца на плажата","pri"],
+["КАМЕН","Тврдо парче од карпа","pri"],
+["ПЕШТЕРА","Празнина длабоко во карпа","pri"],
+["ВОДОПАД","Вода што паѓа од височина","pri"],
+["ИЗВОР","Место каде водата излегува од земјата","pri"],
+["ШУМА","Многу дрвја на едно место","pri"],
+["ЛИВАДА","Тревна површина што се коси","pri"],
+["ПОЛЕ","Рамна обработлива површина","pri"],
+["ДОЛИНА","Вдлабнатина меѓу планини","pri"],
+["ДАБ","Силно дрво со желади","pri"],
+["БОР","Иглолисно дрво","pri"],
+["БРЕЗА","Дрво со бела кора","pri"],
+["ВРБА","Дрво со надвиснати гранки крај вода","pri"],
+["ЈАВОР","Дрво со лист во пет краци","pri"],
+["ЛИСТ","Зелен дел на гранката","pri"],
+["ГРАНКА","Изданок на дрво","pri"],
+["КОРЕН","Подземниот дел на растението","pri"],
+["СЕМЕ","Од него никнува растението","pri"],
+["ЦВЕТ","Најубавиот дел на растението","pri"],
+["ТРЕВА","Зелен покривач на ливадата","pri"],
+["ВОЛК","Див роднина на кучето","pri"],
+["МЕЧКА","Најголем ѕвер во нашите шуми","pri"],
+["ЛИСИЦА","Лукава шумска животинка со црвеникаво крзно","pri"],
+["ЗАЈАК","Брзо животно со долги уши","pri"],
+["ЕЛЕН","Шумско животно со рогови како гранки","pri"],
+["СРНА","Ситен и плашлив шумски папкар","pri"],
+["РИС","Дива мачка со кичури на ушите","pri"],
+["ДИВОКОЗА","Планински папкар што скока по карпи","pri"],
+["ОРЕЛ","Голема птица грабливка","pri"],
+["СОКОЛ","Брза птица што се спушта по плен како стрела","pri"],
+["ГУЛАБ","Птица на плоштадите","pri"],
+["ВРАБЕЦ","Мала сива птичка","pri"],
+["ПЕЛИКАН","Голема птица со кесе под клунот","pri"],
+["ШТРК","Птица со долг црвен клун што гнезди на оџак","pri"],
+["ПЧЕЛА","Инсект што прави мед","pri"],
+["МРАВКА","Мал вреден инсект","pri"],
+["МУВА","Досаден летен инсект","pri"],
+["ПЕПЕРУТКА","Инсект со шарени крилја","pri"],
+["ПАЈАК","Плете мрежа за да лови","pri"],
+["ЖАБА","Крека и скока крај вода","pri"],
+["ЗМИЈА","Влекач без нозе","pri"],
+["КОРЊАЧА","Носи оклоп на грбот","pri"],
+["РИБА","Живее во вода и дише со жабри","pri"],
+["ПАСТРМКА","Риба од бистри планински води","pri"],
+["ЈАГУЛА","Змијолика риба од Охридското Езеро","pri"],
+["РАК","Оди наназад и има клешти","pri"],
+["КОЊ","Животно што се јава","pri"],
+["ВОЛ","Говедо што влече плуг","pri"],
+["КОЗА","Домашно животно со рогови и брадичка","pri"],
+["ОВЦА","Од неа се стриже волна","pri"],
+["КРАВА","Пасе на ливада и дава млеко","pri"],
+["КУЧЕ","Најверниот другар на човекот","pri"],
+["МАЧКА","Преде и лови глувци","pri"],
+["МАГАРЕ","Товарно животно со долги уши","pri"],
+["ПЕТЕЛ","Го буди селото на разденување","pri"],
+["КОКОШКА","Несе јајца","pri"],
+["ЈАБОЛКО","Плод по кој е познат Ресен","pri"],
+["КРУША","Плод сличен на јаболко, поширок долу","pri"],
+["СЛИВА","Модар плод од кој се пече ракија","pri"],
+["ГРОЗЈЕ","Плод од кој се прави вино","pri"],
+["ЦРЕША","Црвен плод со коскичка, зрее рано","pri"],
+["КАЈСИЈА","Мал портокалов летен плод со коскичка","pri"],
+["ЛУБЕНИЦА","Голем летен плод, зелен однадвор","pri"],
+["ДИЊА","Жолт мирислив летен плод","pri"],
+["ОРЕВ","Плод со тврда лушпа и јатка","pri"],
+["СМОКВА","Сладок плод од топлите краишта","pri"],
+["ЈАГОДА","Ситен црвен плод што зрее во мај","pri"],
+["ДОМАТ","Црвен зеленчук за салата","pri"],
+["ПИПЕРКА","Од неа се прави ајвар","pri"],
+["ЗЕЛКА","Зеленчук од кој се прави и туршија","pri"],
+["КОМПИР","Подземна грутка што се пржи","pri"],
+["КРОМИД","Од него солзат очите","pri"],
+["МОРКОВ","Издолжен портокалов корен","pri"],
+["ГРАВ","Зрно за тавче","pri"],
+["ОРИЗ","Житарка од кочанските полиња","pri"],
+["ТИКВА","Голем есенски плод за пита","pri"],
+["ПРОЛЕТ","Годишно време кога никнува сѐ","pri"],
+["ЛЕТО","Најтопло годишно време","pri"],
+["ЕСЕН","Годишно време на бербата","pri"],
+["ЗИМА","Најстудено годишно време","pri"],
+["КУЌА","Место каде се живее","ziv"],
+["СОБА","Простор во станот","ziv"],
+["ВРАТА","Низ неа се влегува","ziv"],
+["ПРОЗОРЕЦ","Отвор што пушта светлина","ziv"],
+["ПОКРИВ","Го штити домот од дожд","ziv"],
+["ТАВАН","Простор под покривот","ziv"],
+["СТОЛ","На него се седи","ziv"],
+["МАСА","На неа се јаде","ziv"],
+["КРЕВЕТ","На него се спие","ziv"],
+["ОРМАН","Во него стои облеката","ziv"],
+["ЛАМБА","Дава светлина во собата","ziv"],
+["КЛУЧ","Ја отвора бравата","ziv"],
+["ЧАША","Од неа се пие","ziv"],
+["ЛАЖИЦА","Прибор за супа","ziv"],
+["ВИЛУШКА","Прибор со забци","ziv"],
+["НОЖ","Со него се сече","ziv"],
+["ТАВА","Сад за пржење","ziv"],
+["ЛЕБ","Најосновната храна","ziv"],
+["СИРЕЊЕ","Бел млечен производ","ziv"],
+["МЛЕКО","Бел пијалак што го дава кравата","ziv"],
+["МЕД","Слатко од пчели","ziv"],
+["СОЛ","Без неа јадењето е блуткаво","ziv"],
+["ШЕЌЕР","Го засладува кафето","ziv"],
+["БРАШНО","Од него се меси лебот","ziv"],
+["ЈАЈЦЕ","Го несе кокошката","ziv"],
+["КАФЕ","Утринска црна пијачка","ziv"],
+["ЧАЈ","Топла напивка од билки","ziv"],
+["ВИНО","Пијалак од грозје","ziv"],
+["ВОДА","Најважната течност","ziv"],
+["КНИГА","Сврзани листови за читање","ziv"],
+["ПЕРО","Со него се пишувало со мастило","ziv"],
+["ХАРТИЈА","На неа се пишува","ziv"],
+["ПИСМО","Испратена порака на хартија","ziv"],
+["ЗБОР","Се состои од букви и има значење","ziv"],
+["ЈАЗИК","Со него зборуваме","ziv"],
+["БУКВА","Знак од азбуката","ziv"],
+["АЗБУКА","Сите букви по ред","ziv"],
+["РЕЧНИК","Книга со значења на зборовите","ziv"],
+["ПРИКАЗНА","Раскажување за измислени ликови и настани","ziv"],
+["ПЕСНА","Се пее или се пишува во стихови","ziv"],
+["УЧИЛИШТЕ","Место каде се учи","ziv"],
+["УЧЕНИК","Оди на настава","ziv"],
+["УЧИТЕЛ","Предава во училиште","ziv"],
+["ЛЕКАР","Лечи болни","ziv"],
+["ПЕКАР","Меси и пече леб","ziv"],
+["РИБАР","Со мрежа и јадица оди на езеро","ziv"],
+["ОВЧАР","Чува овци","ziv"],
+["КОВАЧ","Мајстор што работи со наковална","ziv"],
+["ЅИДАР","Гради ѕидови","ziv"],
+["ГРНЧАР","Прави садови од глина","ziv"],
+["КРОЈАЧ","Крои и шие облека","ziv"],
+["АПТЕКА","Тука се купуваат лекови","ziv"],
+["БОЛНИЦА","Куќа за лекување","ziv"],
+["ПАЗАР","Место каде се тргува со зеленчук","ziv"],
+["ВОЗ","Патува по шини","ziv"],
+["АВИОН","Лета со патници","ziv"],
+["БРОД","Плови по вода","ziv"],
+["ЧАМЕЦ","Мал брод на весла","ziv"],
+["ВЕЛОСИПЕД","Возило на две тркала со педали","ziv"],
+["АВТОМОБИЛ","Возило на четири тркала","ziv"],
+["МОСТ","Ги поврзува двата брега","ziv"],
+["УЛИЦА","Патека меѓу куќите во градот","ziv"],
+["ПЛОШТАД","Отворен простор среде град","ziv"],
+["СЕЛО","Помала населба од град","ziv"],
+["КОМПЈУТЕР","Машина што пресметува и памети","ziv"],
+["ТЕЛЕФОН","Со него се јавуваме","ziv"],
+["ЕКРАН","На него се гледа сликата","ziv"],
+["ТАСТАТУРА","Има копчиња со букви","ziv"],
+["МРЕЖА","Ги поврзува уредите","ziv"],
+["ФУДБАЛ","Игра со единаесет играчи","ziv"],
+["КОШАРКА","Игра во која се шутира во обрач","ziv"],
+["РАКОМЕТ","Игра во сала со топка во раце","ziv"],
+["ТЕНИС","Игра со рекет преку мрежа","ziv"],
+["ШАХ","Игра на шеесет и четири полиња","ziv"],
+["ТОПКА","Тркалезен реквизит за игра","ziv"],
+["МУЗИКА","Уметност на звукот","ziv"],
+["ФИЛМ","Се гледа во кино","ziv"],
+["ТЕАТАР","Куќа за претстави","ziv"],
+["СЦЕНА","Место каде играат актерите","ziv"],
+["ГЛУМЕЦ","Игра улога","ziv"],
+["ХОР","Група што пее заедно","ziv"],
+["НОТА","Знак за тон","ziv"],
+["ОКО","Со него се гледа","ziv"],
+["УВО","Со него се слуша","ziv"],
+["НОС","Со него се мириса","ziv"],
+["РАКА","Со неа се фаќа","ziv"],
+["НОГА","Со неа се оди","ziv"],
+["ГЛАВА","Најгорниот дел на телото","ziv"],
+["КОСА","Расте на главата","ziv"],
+["ЗАБ","Со него се џвака","ziv"],
+["СРЦЕ","Ја пумпа крвта","ziv"],
+["КРВ","Црвена течност во телото","ziv"],
+["ПРСТ","Има пет на раката","ziv"],
+["РАМО","Врската меѓу раката и телото","ziv"],
+["МАЈКА","Жената што те родила","ziv"],
+["ТАТКО","Машкиот родител","ziv"],
+["БРАТ","Машко дете на истите родители","ziv"],
+["СЕСТРА","Женско дете на истите родители","ziv"],
+["ДЕДО","Таткото на мајката или на таткото","ziv"],
+["БАБА","Мајката на мајката или на таткото","ziv"],
+["ЌЕРКА","Женско дете","ziv"],
+["ВНУК","Машко дете на синот или на ќерката","ziv"],
+["ЗЕТ","Мажот на ќерката","ziv"],
+["СНАА","Жената на синот","ziv"],
+["ПРИЈАТЕЛ","Близок другар","ziv"],
+["ДЕН","Трае дваесет и четири часа","ziv"],
+["УТРО","Почетокот на денот","ziv"],
+["ВЕЧЕР","Крајот на денот","ziv"],
+["ЧАС","Шеесет минути","ziv"],
+["МИНУТА","Шеесет секунди","ziv"],
+["НЕДЕЛА","Седум дена","ziv"],
+["ГОДИНА","Дванаесет месеци","ziv"],
+["ВЕК","Сто години","ziv"],
+["ВРЕМЕ","Тече и не се враќа","ziv"],
+["ЦРВЕНА","Бојата на крвта","ziv"],
+["ЗЕЛЕНА","Бојата на тревата","ziv"],
+["ЖОЛТА","Бојата на сонцето","ziv"],
+["СИНА","Бојата на ведро небо","ziv"],
+["ЕДЕН","Најмалиот природен број","ziv"],
+["ТРИ","Бројот по два","ziv"],
+["ПЕТ","Колку прсти има раката","ziv"],
+["ШЕСТ","Бројот по пет","ziv"],
+["СЕДУМ","Колку дена има неделата","ziv"],
+["ОСУМ","Бројот по седум","ziv"],
+["ДЕВЕТ","Најголемиот едноцифрен број","ziv"],
+["ДЕСЕТ","Бројот по девет","ziv"],
+["СТО","Десет пати по десет","ziv"]
+];
+
+/* ============================================================
+   Име на апликацијата — смени го само тука.
+   ============================================================ */
+const APP_NAME = ["Македонски","игри"];
+
+const $ = s=>document.querySelector(s);
+$("#wordmark").innerHTML = APP_NAME[0]+" <span>"+APP_NAME[1]+"</span>";
+document.title = APP_NAME.join(" ");
+$("#wordCount").textContent = BANK.length;
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]];}return a;}
+const fmt = s=>`${(s/60)|0}:${String(s%60).padStart(2,"0")}`;
+let toastT;
+function toast(msg){
+  const t=$("#toast"); t.textContent=msg; t.classList.add("on");
+  clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("on"),1900);
+}
+const mqMobile = matchMedia("(max-width:760px)");
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+/* ============================================================
+   Меморија на уредот: тема, рекорди, број на решени игри
+   ============================================================ */
+const STORE_KEY="mk-igri-v1";
+const store=(()=>{let d=null;try{d=JSON.parse(localStorage.getItem(STORE_KEY));}catch(e){}
+  d=(d&&typeof d==="object")?d:{};d.best=d.best||{};d.solved=d.solved||{};return d;})();
+function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify(store));}catch(e){}}
+function recordWin(game,key,secs,clean){
+  store.solved[game]=(store.solved[game]||0)+1;
+  const k=game+":"+key,prev=store.best[k];let isNew=false;
+  if(clean&&(!prev||secs<prev)){store.best[k]=secs;isNew=true;}
+  save();return {isNew,prev};
+}
+
+function applyTheme(t){
+  document.documentElement.setAttribute("data-theme",t);
+  $("#themeIc").setAttribute("href",t==="dark"?"#i-sun":"#i-moon");
+  $("#themeLbl").textContent=t==="dark"?"Светла тема":"Темна тема";
+  $("#metaTheme").setAttribute("content",t==="dark"?"#141A20":"#E4E7E1");
+}
+applyTheme(document.documentElement.getAttribute("data-theme")||"light");
+$("#theme").addEventListener("click",()=>{
+  const t=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
+  applyTheme(t);store.theme=t;save();
+});
+
+function confetti(){
+  if(reduceMotion.matches)return;
+  const box=document.createElement("div");box.className="confetti";box.setAttribute("aria-hidden","true");
+  for(let i=0;i<90;i++){
+    const s=document.createElement("i");
+    s.style.left=(Math.random()*100)+"%";
+    s.style.background=`var(--v${1+(i%9)})`;
+    s.style.animationDelay=(Math.random()*.7)+"s";
+    s.style.animationDuration=(2.2+Math.random()*1.6)+"s";
+    s.style.setProperty("--dx",(Math.random()*200-100)+"px");
+    s.style.setProperty("--r",(Math.random()*900-450)+"deg");
+    box.appendChild(s);
+  }
+  document.body.appendChild(box);
+  setTimeout(()=>box.remove(),4800);
+}
+function setPauseBtn(btn,paused){
+  btn.querySelector("use").setAttribute("href",paused?"#i-play":"#i-pause");
+  btn.querySelector(".lbl").textContent=paused?"Продолжи":"Пауза";
+}
+const SUN=`<svg class="sunmark" aria-hidden="true"><use href="#sunmk"/></svg>`;
+function showPauseVeil(veil,id,fn,restored){
+  veil.innerHTML=(restored
+    ? `<h2>Добредојде назад</h2><p>Играта е зачувана. Продолжи од каде што застана.</p>`
+    : `<h2>Паузирано</h2><p>Часовникот стои, а таблата е скриена — без ѕиркање.</p>`)
+    + `<button class="start" id="${id}"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Продолжи</button>`;
+  veil.classList.add("on");
+  $("#"+id).addEventListener("click",fn);
+}
+function winHTML(o){
+  let rec="";
+  if(o.isNew&&o.prev) rec=`<span class="badge">Нов рекорд!</span><p class="small">${fmt(o.prev-o.time)} побрзо од претходниот</p>`;
+  else if(o.isNew) rec=`<span class="badge">Прв рекорд!</span>`;
+  else if(o.prev) rec=`<p class="small">Твојот рекорд (${o.recWhat}): <b>${fmt(o.prev)}</b></p>`;
+  return `${SUN}<h2>Браво!</h2><p>Успешно го реши ${o.what}.</p><div class="score">${fmt(o.time)}</div>${rec}
+    <p class="small">${o.meta}</p>
+    <div class="row"><button class="start" id="${o.again}"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Нова игра</button><a class="ghost" href="#">Почетна</a></div>`;
+}
+
+/* ============================================================
+   СУДОКУ
+   ============================================================ */
+const CATS = {
+  gradovi:{name:"Градови",items:[["Скопје","СКО"],["Битола","БИТ"],["Охрид","ОХР"],["Штип","ШТИ"],["Тетово","ТЕТ"],["Прилеп","ПРИ"],["Велес","ВЕЛ"],["Куманово","КУМ"],["Кичево","КИЧ"]]},
+  reki:{name:"Реки",items:[["Вардар","ВАР"],["Црна Река","ЦРН"],["Треска","ТРЕ"],["Брегалница","БРЕ"],["Пчиња","ПЧИ"],["Радика","РАД"],["Струмица","СТР"],["Лепенец","ЛЕП"],["Бабуна","БАБ"]]},
+  planini:{name:"Планини",items:[["Шар Планина","ШАР"],["Кораб","КОР"],["Пелистер","ПЕЛ"],["Галичица","ГАЛ"],["Јакупица","ЈАК"],["Осогово","ОСО"],["Бистра","БИС"],["Плачковица","ПЛА"],["Беласица","БЕЛ"]]},
+  ezera:{name:"Езера",items:[["Охридско","ОХР"],["Преспанско","ПРЕ"],["Дојранско","ДОЈ"],["Мавровско","МАВ"],["Тиквешко","ТИК"],["Дебарско","ДЕБ"],["Матка","МАТ"],["Калиманци","КАЛ"],["Стрежево","СТР"]]},
+  licnosti:{name:"Историски личности",items:[["Гоце Делчев","ДЕЛ"],["Даме Груев","ГРУ"],["Ѓорче Петров","ПЕТ"],["Јане Сандански","САН"],["Никола Карев","КАР"],["Пере Тошев","ТОШ"],["Крсте Мисирков","МИС"],["Кочо Рацин","РАЦ"],["Климент Охридски","КЛИ"]]},
+  jadenja:{name:"Јадења",items:[["Тавче гравче","ТАВ"],["Ајвар","АЈВ"],["Пастрмајлија","ПАС"],["Шопска салата","ШОП"],["Зелник","ЗЕЛ"],["Малиџано","МАЛ"],["Турлитава","ТУР"],["Селско месо","СЕЛ"],["Питулици","ПИТ"]]}
+};
+const CAT_KEYS=Object.keys(CATS);
+$("#catCount").textContent=CAT_KEYS.length;
+const CLUES={lesno:44,sredno:35,tesko:29,majstor:24};
+const DIFF_NAME={lesno:"Лесно",sredno:"Средно",tesko:"Тешко",majstor:"Мајсторско"};
+
+const idx=(r,c)=>r*9+c;
+const peersOf=(()=>{const p=[];for(let i=0;i<81;i++){const r=(i/9)|0,c=i%9,br=r-r%3,bc=c-c%3,s=new Set();
+  for(let k=0;k<9;k++){s.add(idx(r,k));s.add(idx(k,c));}
+  for(let a=0;a<3;a++)for(let b=0;b<3;b++)s.add(idx(br+a,bc+b));
+  s.delete(i);p.push([...s]);}return p;})();
+
+function okAt(g,i,v){for(const p of peersOf[i])if(g[p]===v)return false;return true;}
+function fillGrid(g){
+  let best=-1,bestC=null;
+  for(let i=0;i<81;i++){
+    if(g[i])continue;
+    const cand=[];for(let v=1;v<=9;v++)if(okAt(g,i,v))cand.push(v);
+    if(!cand.length)return false;
+    if(!bestC||cand.length<bestC.length){best=i;bestC=cand;if(cand.length===1)break;}
+  }
+  if(best===-1)return true;
+  for(const v of shuffle(bestC)){g[best]=v;if(fillGrid(g))return true;g[best]=0;}
+  return false;
+}
+function countSolutions(g,limit){
+  let best=-1,bestC=null;
+  for(let i=0;i<81;i++){
+    if(g[i])continue;
+    const cand=[];for(let v=1;v<=9;v++)if(okAt(g,i,v))cand.push(v);
+    if(!cand.length)return 0;
+    if(!bestC||cand.length<bestC.length){best=i;bestC=cand;if(cand.length===1)break;}
+  }
+  if(best===-1)return 1;
+  let n=0;
+  for(const v of bestC){g[best]=v;n+=countSolutions(g,limit-n);g[best]=0;if(n>=limit)break;}
+  return n;
+}
+function makePuzzle(target){
+  const sol=new Array(81).fill(0);fillGrid(sol);
+  const puz=sol.slice();let clues=81;
+  for(const i of shuffle([...Array(81).keys()])){
+    if(clues<=target)break;
+    const j=80-i,a=puz[i],b=puz[j];
+    if(!a&&!b)continue;
+    puz[i]=0;puz[j]=0;
+    const removed=(a?1:0)+(b?1:0)-(i===j?1:0);
+    if(countSolutions(puz.slice(),2)!==1){puz[i]=a;puz[j]=b;}else clues-=removed;
+  }
+  if(clues>target){
+    for(const i of shuffle([...Array(81).keys()])){
+      if(clues<=target)break;
+      if(!puz[i])continue;
+      const a=puz[i];puz[i]=0;
+      if(countSolutions(puz.slice(),2)!==1)puz[i]=a;else clues--;
+    }
+  }
+  return {sol,puz};
+}
+
+const S={sol:[],puz:[],grid:[],notes:[],items:[],catLabel:"",diff:"sredno",
+  sel:null,notesMode:false,hints:3,hintCells:new Set(),history:[],
+  catKey:"gradovi",t0:0,elapsed:0,tick:null,paused:false,done:false,started:false,generating:false,lastPlaced:-1};
+const sboard=$("#sboard"),tilesEl=$("#tiles"),sveil=$("#sveil");
+/* Играта не прима потези кога е паузирана, завршена или додека се составува. */
+const sBusy=()=>S.done||S.paused||S.generating||!S.started;
+const nowS=()=>(S.paused||S.done)?S.elapsed:((Date.now()-S.t0)/1000)|0;
+
+function pickItems(key){
+  const k = key==="random" ? CAT_KEYS[(Math.random()*CAT_KEYS.length)|0] : key;
+  return {items:shuffle(CATS[k].items.slice()),label:CATS[k].name};
+}
+function tickS(){
+  if(S.paused||S.done)return;
+  S.elapsed=nowS();$("#sclock").textContent=fmt(S.elapsed);
+}
+function newSudoku(){
+  if(S.generating)return;
+  S.generating=true;
+  const catKey=$("#cat").value,chosen=pickItems(catKey),diff=$("#diff").value;
+  clearInterval(S.tick);
+  sveil.innerHTML=`<div class="spinner"></div><h2>Се составува таблата</h2><p>Се проверува дали решението е единствено.</p>`;
+  sveil.classList.add("on");
+  setTimeout(()=>{
+    const {sol,puz}=makePuzzle(CLUES[diff]);
+    loadS({items:chosen.items,catLabel:chosen.label,catKey,diff,sol,puz,grid:puz.slice(),
+      notes:Array.from({length:81},()=>new Set()),hints:3,hintCells:new Set(),elapsed:0});
+    sveil.classList.remove("on");
+    saveGames();
+  },60);
+}
+/* Ја поставува таблата од дадена состојба: нова или зачувана игра. */
+function loadS(st){
+  Object.assign(S,st,{sel:null,notesMode:false,history:[],done:false,paused:false,started:true,
+    generating:false,lastPlaced:-1,t0:Date.now()-st.elapsed*1000});
+  clearInterval(S.tick);S.tick=setInterval(tickS,250);
+  setPauseBtn($("#spause"),false);$("#spause").disabled=false;
+  $("#pillCat").textContent=S.catLabel;
+  $("#pillDiff").textContent=DIFF_NAME[S.diff];
+  $("#trayTitle").textContent=S.catLabel;
+  $("#sclock").textContent=fmt(S.elapsed);
+  buildSBoard();buildTiles();renderS();
+}
+function buildSBoard(){
+  sboard.innerHTML="";
+  for(let i=0;i<81;i++){
+    const b=document.createElement("button");
+    b.className="cell";
+    b.addEventListener("click",()=>{if(sBusy())return;S.sel=(S.sel===i)?null:i;renderS();});
+    sboard.appendChild(b);
+  }
+}
+function buildTiles(){
+  tilesEl.innerHTML="";
+  S.items.forEach((it,n)=>{
+    const b=document.createElement("button");
+    b.className="tile v"+(n+1);
+    b.innerHTML=`<span class="ab">${it[1]}</span><span class="fl">${it[0]}</span><span class="cnt"></span>`;
+    b.title=it[0];b.setAttribute("aria-label",it[0]);
+    b.addEventListener("click",()=>placeS(n+1));
+    tilesEl.appendChild(b);
+  });
+}
+function renderS(){
+  const bad=new Set();
+  for(let i=0;i<81;i++){const v=S.grid[i];if(!v)continue;
+    for(const p of peersOf[i])if(S.grid[p]===v){bad.add(i);bad.add(p);}}
+  const sel=S.sel,sr=sel===null?-1:(sel/9|0),sc=sel===null?-1:sel%9;
+  const sbr=sr-sr%3,sbc=sc-sc%3,sv=sel===null?0:S.grid[sel];
+  const counts=new Array(10).fill(0);
+  for(const v of S.grid)if(v)counts[v]++;
+  for(let i=0;i<81;i++){
+    const el=sboard.children[i],v=S.grid[i],r=(i/9)|0,c=i%9;
+    el.className="cell"+(c===2||c===5?" br":"")+(r===2||r===5?" bb":"");
+    if(S.puz[i])el.classList.add("given");
+    if(S.hintCells.has(i))el.classList.add("hint");
+    if(sel!==null){
+      if(r===sr||c===sc||(r>=sbr&&r<sbr+3&&c>=sbc&&c<sbc+3))el.classList.add("peer");
+      if(v&&v===sv)el.classList.add("match");
+      if(i===sel)el.classList.add("sel");
+    }
+    if(bad.has(i))el.classList.add("bad");
+    if(i===S.lastPlaced){void el.offsetWidth;el.classList.add("pop");}
+    const pos=`Ред ${r+1}, колона ${c+1}`;
+    if(v){
+      el.classList.add("v"+v);
+      el.textContent=S.items[v-1][1];el.title=S.items[v-1][0];
+      el.setAttribute("aria-label",`${pos}: ${S.items[v-1][0]}`);
+    }else if(S.notes[i].size){
+      const cs=[];for(let n=1;n<=9;n++)cs.push(S.notes[i].has(n)?`<i class="v${n}">${S.items[n-1][1][0]}</i>`:"<i></i>");
+      el.innerHTML=`<span class="notes">${cs.join("")}</span>`;el.title="";
+      el.setAttribute("aria-label",`${pos}: белешки`);
+    }else{el.textContent="";el.title="";el.setAttribute("aria-label",`${pos}: празно`);}
+  }
+  S.lastPlaced=-1;
+  [...tilesEl.children].forEach((t,n)=>{
+    t.classList.toggle("done",counts[n+1]===9);
+    t.classList.toggle("cur",sv===n+1);
+    t.querySelector(".cnt").textContent=counts[n+1]<9?9-counts[n+1]:"";
+  });
+  $("#hintN").textContent=S.hints;
+  $("#sNotes").classList.toggle("on",S.notesMode);
+  $("#sNotes").setAttribute("aria-pressed",S.notesMode);
+  const info=$("#trayInfo");
+  if(sel===null) info.textContent=S.notesMode?"Белешки се вклучени. Избери поле.":"Избери поле, па избери плочка.";
+  else if(sv) info.innerHTML=`<span class="v${sv}">●</span> <b>${S.items[sv-1][0]}</b>${S.puz[sel]?" · дадено од почеток":""}`;
+  else info.textContent=S.notesMode?"Белешки: допри ги можните плочки.":"Избери плочка за ова поле.";
+  queueSave();
+}
+function snapS(i){S.history.push({i,v:S.grid[i],n:new Set(S.notes[i])});if(S.history.length>200)S.history.shift();}
+function placeS(v){
+  if(sBusy())return;
+  const i=S.sel;
+  if(i===null){toast("Прво избери поле на таблата.");return;}
+  if(S.puz[i]){toast("Ова поле е дадено од почеток.");return;}
+  snapS(i);
+  if(S.notesMode){
+    if(S.grid[i])S.grid[i]=0;
+    S.notes[i].has(v)?S.notes[i].delete(v):S.notes[i].add(v);
+  }else{
+    S.grid[i]=S.grid[i]===v?0:v;S.notes[i].clear();
+    if(S.grid[i]){for(const p of peersOf[i])S.notes[p].delete(v);S.lastPlaced=i;}
+  }
+  renderS();winS();
+}
+function eraseS(){
+  if(sBusy())return;
+  const i=S.sel;if(i===null||S.puz[i])return;
+  snapS(i);S.grid[i]=0;S.notes[i].clear();S.hintCells.delete(i);renderS();
+}
+function undoS(){
+  if(sBusy())return;
+  const h=S.history.pop();
+  if(!h){toast("Нема што да се врати.");return;}
+  S.grid[h.i]=h.v;S.notes[h.i]=h.n;S.sel=h.i;renderS();
+}
+function hintS(){
+  if(sBusy())return;
+  if(S.hints<=0){toast("Ги потроши сите совети.");return;}
+  let i=S.sel;
+  if(i===null||S.puz[i]||S.grid[i]===S.sol[i]){
+    const free=[];for(let k=0;k<81;k++)if(!S.puz[k]&&S.grid[k]!==S.sol[k])free.push(k);
+    if(!free.length)return;
+    i=free[(Math.random()*free.length)|0];
+  }
+  snapS(i);S.grid[i]=S.sol[i];S.notes[i].clear();S.hintCells.add(i);
+  for(const p of peersOf[i])S.notes[p].delete(S.sol[i]);
+  S.hints--;S.sel=i;S.lastPlaced=i;renderS();winS();
+}
+function winS(){
+  for(let i=0;i<81;i++)if(S.grid[i]!==S.sol[i])return;
+  S.elapsed=nowS();S.done=true;clearInterval(S.tick);
+  $("#sclock").textContent=fmt(S.elapsed);$("#spause").disabled=true;
+  const used=3-S.hints,clean=used===0;
+  const {isNew,prev}=recordWin("s",S.diff,S.elapsed,clean);
+  saveGames();
+  sveil.innerHTML=winHTML({
+    what:"судокуто",time:S.elapsed,isNew,prev,
+    recWhat:DIFF_NAME[S.diff],
+    meta:`${S.catLabel} · ${DIFF_NAME[S.diff]} · ${used?`искористени совети: ${used} (без рекорд)`:"без совети"}`,
+    again:"againS"});
+  sveil.classList.add("on");
+  $("#againS").addEventListener("click",newSudoku);
+  confetti();
+}
+function pauseS(){
+  if(S.done||!S.started||S.generating)return;
+  if(S.paused){
+    S.paused=false;S.t0=Date.now()-S.elapsed*1000;
+    setPauseBtn($("#spause"),false);sveil.classList.remove("on");
+  }else{
+    S.elapsed=nowS();S.paused=true;showPauseVeil(sveil,"resumeS",pauseS,false);
+    setPauseBtn($("#spause"),true);
+  }
+  saveGames();
+}
+
+/* ============================================================
+   КРСТОЗБОР
+   ============================================================ */
+const AZBUKA="АБВГДЃЕЖЗЅИЈКЛЉМНЊОПРСТЌУФХЦЧЏШ".split("");
+/* Македонски распоред на латинична тастатура (по физичко копче) */
+const CODE_MAP={KeyQ:"Љ",KeyW:"Њ",KeyE:"Е",KeyR:"Р",KeyT:"Т",KeyY:"Ѕ",KeyU:"У",KeyI:"И",KeyO:"О",KeyP:"П",
+  BracketLeft:"Ш",BracketRight:"Ѓ",Backslash:"Ж",KeyA:"А",KeyS:"С",KeyD:"Д",KeyF:"Ф",KeyG:"Г",KeyH:"Х",
+  KeyJ:"Ј",KeyK:"К",KeyL:"Л",Semicolon:"Ч",Quote:"Ќ",KeyZ:"З",KeyX:"Џ",KeyC:"Ц",KeyV:"В",KeyB:"Б",KeyN:"Н",KeyM:"М"};
+const XTARGET={11:15,13:23,15:30};
+const XSIZE_NAME={11:"Мал",13:"Среден",15:"Голем"};
+const XTOPIC_NAME={site:"Сите теми",mk:"Македонија",pri:"Природа",ziv:"Секојдневен живот"};
+
+/* occ[r][c] ги памети правците („a“/„d“) што веќе минуваат низ полето.
+   Без тоа, краток збор може да легне врз подолг во ист правец (БОР во ЗБОР). */
+function canPlace(g,occ,N,w,r,c,dir){
+  const L=w.length,dr=dir==="d"?1:0,dc=dir==="a"?1:0;
+  const er=r+dr*(L-1),ec=c+dc*(L-1);
+  if(r<0||c<0||er>=N||ec>=N)return -1;
+  if(dir==="a"){if(c>0&&g[r][c-1])return -1;if(ec<N-1&&g[r][ec+1])return -1;}
+  else{if(r>0&&g[r-1][c])return -1;if(er<N-1&&g[er+1][c])return -1;}
+  let cross=0;
+  for(let i=0;i<L;i++){
+    const rr=r+dr*i,cc=c+dc*i,cur=g[rr][cc];
+    if(cur){if(cur!==w[i]||occ[rr][cc].includes(dir))return -1;cross++;}
+    else if(dir==="a"){
+      if(rr>0&&g[rr-1][cc])return -1;
+      if(rr<N-1&&g[rr+1][cc])return -1;
+    }else{
+      if(cc>0&&g[rr][cc-1])return -1;
+      if(cc<N-1&&g[rr][cc+1])return -1;
+    }
+  }
+  return cross;
+}
+function putWord(g,occ,w,r,c,dir){
+  const dr=dir==="d"?1:0,dc=dir==="a"?1:0;
+  for(let i=0;i<w.length;i++){g[r+dr*i][c+dc*i]=w[i];occ[r+dr*i][c+dc*i]+=dir;}
+}
+function xAttempt(pool,N,maxWords){
+  const g=Array.from({length:N},()=>new Array(N).fill(""));
+  const occ=Array.from({length:N},()=>new Array(N).fill(""));
+  const words=shuffle(pool.filter(x=>x[0].length<=N).slice());
+  const seedPool=words.filter(x=>x[0].length>=Math.min(8,N-3)&&x[0].length<=N-1);
+  const seed=(seedPool.length?seedPool:words)[0];
+  const sc=Math.max(0,((N-seed[0].length)/2)|0);
+  putWord(g,occ,seed[0],(N/2)|0,sc,"a");
+  const placed=[{w:seed[0],clue:seed[1],r:(N/2)|0,c:sc,dir:"a"}];
+  const used=new Set([seed[0]]);
+  for(let pass=0;pass<3;pass++){
+    for(const it of words){
+      if(placed.length>=maxWords)break;
+      const w=it[0];
+      if(used.has(w))continue;
+      const spots=[];
+      for(let k=0;k<w.length;k++)
+        for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+          if(g[r][c]!==w[k])continue;
+          let s=canPlace(g,occ,N,w,r,c-k,"a");if(s>0)spots.push([s,r,c-k,"a"]);
+          s=canPlace(g,occ,N,w,r-k,c,"d");if(s>0)spots.push([s,r-k,c,"d"]);
+        }
+      if(!spots.length)continue;
+      const top=Math.max(...spots.map(s=>s[0]));
+      const good=spots.filter(s=>s[0]===top);
+      const p=good[(Math.random()*good.length)|0];
+      putWord(g,occ,w,p[1],p[2],p[3]);
+      placed.push({w,clue:it[1],r:p[1],c:p[2],dir:p[3]});
+      used.add(w);
+    }
+  }
+  return {g,placed};
+}
+function buildCrossword(pool,N,target){
+  let best=null;
+  for(let t=0;t<40;t++){
+    const r=xAttempt(pool,N,target);
+    if(!best||r.placed.length>best.placed.length)best=r;
+    if(best.placed.length>=target)break;
+  }
+  return best;
+}
+
+const X={N:13,g:null,user:null,entries:[],nums:null,cellE:null,
+  sel:-1,dir:"a",done:false,paused:false,generating:false,revealed:new Set(),wrong:new Set(),reveals:0,
+  topic:"site",t0:0,elapsed:0,tick:null};
+const xboard=$("#xboard"),xveil=$("#xveil");
+const xBusy=()=>X.done||X.paused||X.generating||!X.g;
+const nowX=()=>(X.paused||X.done)?X.elapsed:((Date.now()-X.t0)/1000)|0;
+
+function tickX(){
+  if(xBusy())return;
+  X.elapsed=nowX();$("#xclock").textContent=fmt(X.elapsed);
+}
+function newCrossword(){
+  if(X.generating)return;
+  X.generating=true;
+  const topic=$("#xtopic").value, N=+$("#xsize").value;
+  const pool = topic==="site" ? BANK : BANK.filter(x=>x[2]===topic);
+  clearInterval(X.tick);
+  xveil.innerHTML=`<div class="spinner"></div><h2>Се сплетуваат зборовите</h2><p>Се бара распоред со најмногу вкрстувања.</p>`;
+  xveil.classList.add("on");
+  setTimeout(()=>{
+    const built=buildCrossword(pool,N,XTARGET[N]);
+    // нумерирање: почетните полиња по редослед; поле од кое почнуваат два збора носи ист број
+    const starts=[...new Set(built.placed.map(p=>p.r*N+p.c))].sort((a,b)=>a-b);
+    const nums=new Map();starts.forEach((s,i)=>nums.set(s,i+1));
+    const entries=built.placed.map(p=>{
+      const cells=[];
+      for(let i=0;i<p.w.length;i++)
+        cells.push(p.dir==="a" ? p.r*N+p.c+i : (p.r+i)*N+p.c);
+      return {w:p.w,clue:p.clue,dir:p.dir,cells,num:nums.get(p.r*N+p.c)};
+    }).sort((a,b)=>a.num-b.num||(a.dir<b.dir?-1:1));
+    loadX({N,g:built.g,topic,entries,user:Array.from({length:N},()=>new Array(N).fill("")),
+      revealed:new Set(),reveals:0,elapsed:0});
+    xveil.classList.remove("on");
+    saveGames();
+  },60);
+}
+/* Ја поставува таблата од дадена состојба: нова или зачувана игра. */
+function loadX(st){
+  Object.assign(X,st,{wrong:new Set(),done:false,paused:false,generating:false,sel:-1,dir:"a",
+    t0:Date.now()-st.elapsed*1000});
+  X.nums=new Map(X.entries.map(e=>[e.cells[0],e.num]));
+  // за секое поле: во кој водорамен и кој исправен збор припаѓа
+  X.cellE=new Map();
+  X.entries.forEach((e,ei)=>e.cells.forEach(ci=>{
+    const rec=X.cellE.get(ci)||{};rec[e.dir]=ei;X.cellE.set(ci,rec);
+  }));
+  $("#pillTopic").textContent=XTOPIC_NAME[X.topic];
+  $("#pillWords").textContent=X.entries.length+" зборови";
+  $("#xclock").textContent=fmt(X.elapsed);
+  setPauseBtn($("#xpause"),false);$("#xpause").disabled=false;
+  clearInterval(X.tick);X.tick=setInterval(tickX,250);
+  buildXBoard();buildClueLists();
+  const first=X.entries.findIndex(e=>e.dir==="a"&&e.cells.some(ci=>!ux(ci)));
+  selectEntry(first<0?0:first);
+}
+function buildXBoard(){
+  const N=X.N;
+  xboard.innerHTML="";
+  xboard.style.setProperty("--n",N);
+  xboard.style.gridTemplateColumns=`repeat(${N},1fr)`;
+  xboard.style.gridTemplateRows=`repeat(${N},1fr)`;
+  for(let i=0;i<N*N;i++){
+    const r=(i/N)|0,c=i%N;
+    const d=document.createElement(X.g[r][c]?"button":"div");
+    if(X.g[r][c]){
+      d.className="xc";
+      const n=X.nums.get(i);
+      d.setAttribute("aria-label",`Ред ${r+1}, колона ${c+1}`);
+      d.innerHTML=(n?`<span class="num">${n}</span>`:"")+`<span class="ltr"></span>`;
+      d.addEventListener("click",()=>clickCell(i));
+    }else d.className="xb";
+    xboard.appendChild(d);
+  }
+}
+function buildClueLists(){
+  const mk=(ol,dir)=>{
+    ol.innerHTML="";
+    X.entries.forEach((e,ei)=>{
+      if(e.dir!==dir)return;
+      const li=document.createElement("li");
+      li.dataset.ei=ei;
+      li.innerHTML=`<b>${e.num}</b><span>${e.clue} <small class="len">(${e.w.length})</small></span>`;
+      li.addEventListener("click",()=>{
+        if(xBusy())return;
+        selectEntry(ei);
+        if(mqMobile.matches){
+          const top=document.querySelector("#game-x .xwrap").getBoundingClientRect().top+window.scrollY-8;
+          window.scrollTo({top,behavior:reduceMotion.matches?"auto":"smooth"});
+        }
+      });
+      ol.appendChild(li);
+    });
+  };
+  mk($("#listA"),"a");mk($("#listD"),"d");
+}
+function curEntry(){
+  if(X.sel<0)return null;
+  const rec=X.cellE.get(X.sel);if(!rec)return null;
+  const ei=rec[X.dir]!==undefined?rec[X.dir]:rec[X.dir==="a"?"d":"a"];
+  return ei===undefined?null:X.entries[ei];
+}
+const ux=ci=>X.user[(ci/X.N)|0][ci%X.N];
+const gx=ci=>X.g[(ci/X.N)|0][ci%X.N];
+function selectEntry(ei){
+  const e=X.entries[ei];if(!e)return;
+  X.dir=e.dir;
+  const empty=e.cells.find(ci=>!ux(ci));
+  X.sel=empty!==undefined?empty:e.cells[0];
+  renderX();
+}
+function clickCell(i){
+  if(xBusy())return;
+  const rec=X.cellE.get(i);
+  if(X.sel===i){
+    const other=X.dir==="a"?"d":"a";
+    if(rec[other]!==undefined)X.dir=other;
+  }else{
+    X.sel=i;
+    if(rec[X.dir]===undefined)X.dir=X.dir==="a"?"d":"a";
+  }
+  renderX();
+}
+function renderX(){
+  const N=X.N,e=curEntry();
+  const inEntry=new Set(e?e.cells:[]);
+  for(let i=0;i<N*N;i++){
+    const el=xboard.children[i],r=(i/N)|0,c=i%N;
+    if(!X.g[r][c])continue;
+    el.className="xc";
+    if(inEntry.has(i))el.classList.add("ent");
+    if(i===X.sel)el.classList.add("cur");
+    if(X.wrong.has(i))el.classList.add("wrong");
+    if(X.revealed.has(i))el.classList.add("rev");
+    el.querySelector(".ltr").textContent=X.user[r][c];
+  }
+  if(e){
+    $("#clueNo").textContent=e.num;
+    $("#clueDir").hidden=false;
+    $("#clueDir").textContent=(e.dir==="a"?"водорамно":"исправено")+" · "+e.w.length;
+    $("#clueTxt").textContent=e.clue;
+  }else{
+    $("#clueNo").textContent="—";$("#clueDir").hidden=true;
+    $("#clueTxt").textContent="Избери поле или прашање.";
+  }
+  const curEi=e?X.entries.indexOf(e):-1;
+  let solvedA=0,solvedD=0,totA=0,totD=0;
+  document.querySelectorAll(".clues li").forEach(li=>{
+    const ei=+li.dataset.ei,en=X.entries[ei];
+    const solved=en.cells.every(ci=>ux(ci)===gx(ci));
+    li.classList.toggle("on",ei===curEi);
+    li.classList.toggle("solved",solved);
+    if(en.dir==="a"){totA++;if(solved)solvedA++;}else{totD++;if(solved)solvedD++;}
+  });
+  $("#cntA").textContent=`${solvedA}/${totA}`;
+  $("#cntD").textContent=`${solvedD}/${totD}`;
+  // активното прашање да се гледа во листата (само кога листата има свој лизгач)
+  const box=$("#clues"),on=box.querySelector("li.on");
+  if(on&&box.scrollHeight>box.clientHeight+4){
+    const t=on.offsetTop,b=t+on.offsetHeight;
+    if(t<box.scrollTop+34)box.scrollTop=t-40;
+    else if(b>box.scrollTop+box.clientHeight)box.scrollTop=b-box.clientHeight+12;
+  }
+  queueSave();
+}
+function typeLetter(ch){
+  if(xBusy()||X.sel<0)return;
+  const N=X.N,r=(X.sel/N)|0,c=X.sel%N;
+  X.user[r][c]=ch;
+  X.wrong.delete(X.sel);X.revealed.delete(X.sel);
+  const e=curEntry();
+  if(e){
+    const k=e.cells.indexOf(X.sel);
+    const nxt=e.cells.slice(k+1).find(ci=>!ux(ci));
+    const firstEmpty=e.cells.find(ci=>!ux(ci));
+    if(nxt!==undefined)X.sel=nxt;
+    else if(k+1<e.cells.length)X.sel=e.cells[k+1];
+    else if(firstEmpty!==undefined)X.sel=firstEmpty;   // на крајот, а има празно поле наназад
+    else{
+      // зборот е пополнет: оди на следното прашање што има празни полиња
+      const i0=X.entries.indexOf(e);
+      for(let s=1;s<X.entries.length;s++){
+        const ei=(i0+s)%X.entries.length;
+        if(X.entries[ei].cells.some(ci=>!ux(ci))){selectEntry(ei);winX();return;}
+      }
+    }
+  }
+  renderX();winX();
+}
+function backX(){
+  if(xBusy()||X.sel<0)return;
+  const N=X.N,r=(X.sel/N)|0,c=X.sel%N;
+  if(X.user[r][c]){X.user[r][c]="";X.wrong.delete(X.sel);X.revealed.delete(X.sel);}
+  else{
+    const e=curEntry();
+    if(e){const k=e.cells.indexOf(X.sel);
+      if(k>0){X.sel=e.cells[k-1];const rr=(X.sel/N)|0,cc=X.sel%N;
+        X.user[rr][cc]="";X.wrong.delete(X.sel);X.revealed.delete(X.sel);}}
+  }
+  renderX();
+}
+function nextEntry(step){
+  if(xBusy()||!X.entries.length)return;
+  const e=curEntry();
+  const i=e?X.entries.indexOf(e):-1;
+  selectEntry((i+step+X.entries.length)%X.entries.length);
+}
+function moveX(dr,dc){
+  if(xBusy())return;
+  const N=X.N;if(X.sel<0){selectEntry(0);return;}
+  let r=(X.sel/N)|0,c=X.sel%N;
+  X.dir = dc?"a":"d";
+  for(let s=0;s<N;s++){
+    r=(r+dr+N)%N;c=(c+dc+N)%N;
+    if(X.g[r][c]){X.sel=r*N+c;break;}
+  }
+  const rec=X.cellE.get(X.sel);
+  if(rec&&rec[X.dir]===undefined)X.dir=X.dir==="a"?"d":"a";
+  renderX();
+}
+function checkX(){
+  if(xBusy())return;
+  const N=X.N;X.wrong=new Set();let filled=0,bad=0;
+  for(let i=0;i<N*N;i++){
+    const r=(i/N)|0,c=i%N;
+    if(!X.g[r][c]||!X.user[r][c])continue;
+    filled++;
+    if(X.user[r][c]!==X.g[r][c]){X.wrong.add(i);bad++;}
+  }
+  renderX();
+  if(!filled)toast("Уште нема ништо за проверка.");
+  else if(!bad)toast("Сѐ што е напишано е точно.");
+  else toast(bad===1?"Една буква е погрешна.":`Погрешни букви: ${bad}.`);
+}
+function revealLetter(){
+  if(xBusy()||X.sel<0)return;
+  const N=X.N,r=(X.sel/N)|0,c=X.sel%N;
+  if(X.user[r][c]!==X.g[r][c]){X.user[r][c]=X.g[r][c];X.revealed.add(X.sel);X.reveals++;}
+  X.wrong.delete(X.sel);
+  renderX();winX();
+}
+function revealWord(){
+  if(xBusy())return;
+  const e=curEntry();if(!e)return;
+  e.cells.forEach(ci=>{
+    const r=(ci/X.N)|0,c=ci%X.N;
+    if(X.user[r][c]!==X.g[r][c]){X.user[r][c]=X.g[r][c];X.revealed.add(ci);X.reveals++;}
+    X.wrong.delete(ci);
+  });
+  renderX();winX();
+}
+function eraseX(){
+  if(xBusy()||X.sel<0)return;
+  const N=X.N,r=(X.sel/N)|0,c=X.sel%N;
+  X.user[r][c]="";X.wrong.delete(X.sel);X.revealed.delete(X.sel);
+  renderX();
+}
+function winX(){
+  if(X.done)return;
+  const N=X.N;
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++)
+    if(X.g[r][c]&&X.user[r][c]!==X.g[r][c])return;
+  X.elapsed=nowX();X.done=true;clearInterval(X.tick);
+  $("#xclock").textContent=fmt(X.elapsed);$("#xpause").disabled=true;
+  const clean=X.reveals===0;
+  const {isNew,prev}=recordWin("x",N,X.elapsed,clean);
+  saveGames();
+  xveil.innerHTML=winHTML({
+    what:"крстозборот",time:X.elapsed,isNew,prev,
+    recWhat:XSIZE_NAME[N]+" крстозбор",
+    meta:`${X.entries.length} зборови · ${X.reveals?`откриени букви: ${X.reveals} (без рекорд)`:"без помош"}`,
+    again:"againX"});
+  xveil.classList.add("on");
+  $("#againX").addEventListener("click",newCrossword);
+  renderX();confetti();
+}
+function pauseX(){
+  if(X.done||!X.g||X.generating)return;
+  if(X.paused){
+    X.paused=false;X.t0=Date.now()-X.elapsed*1000;
+    setPauseBtn($("#xpause"),false);xveil.classList.remove("on");
+  }else{
+    X.elapsed=nowX();X.paused=true;showPauseVeil(xveil,"resumeX",pauseX,false);
+    setPauseBtn($("#xpause"),true);
+  }
+  saveGames();
+}
+(function buildKeys(){
+  const k=$("#keys");
+  AZBUKA.forEach(ch=>{
+    const b=document.createElement("button");
+    b.className="key";b.textContent=ch;
+    b.addEventListener("click",()=>typeLetter(ch));
+    k.appendChild(b);
+  });
+  const b=document.createElement("button");
+  b.className="key wide";b.setAttribute("aria-label","Бриши");
+  b.innerHTML=`<svg class="ic" aria-hidden="true"><use href="#i-erase"/></svg>`;
+  b.addEventListener("click",backX);
+  k.appendChild(b);
+})();
+
+/* ============================================================
+   Школка: почетна, навигација, док на телефон
+   ============================================================ */
+(function initCats(){
+  const sel=$("#cat");
+  for(const k of CAT_KEYS){
+    const o=document.createElement("option");
+    o.value=k;o.textContent=CATS[k].name;sel.appendChild(o);
+  }
+  const o=document.createElement("option");
+  o.value="random";o.textContent="Случајна тема";sel.appendChild(o);
+  sel.value="gradovi";
+})();
+
+function renderHome(){
+  const sS=store.solved.s||0,sX=store.solved.x||0;
+  $("#stats").innerHTML=(sS||sX)
+    ? `<span class="stat">Решени судоку <b>${sS}</b></span><span class="stat">Решени крстозбори <b>${sX}</b></span>`
+    : `<span class="stat">Тука ќе се собираат твоите решени игри и рекорди.</span>`;
+  const row=(lbl,v)=>`<div><span>${lbl}</span><b>${v?fmt(v):"—"}</b></div>`;
+  $("#bestS").innerHTML=`<div class="cap">Најдобри времиња</div>`+Object.keys(DIFF_NAME).map(d=>row(DIFF_NAME[d],store.best["s:"+d])).join("");
+  $("#bestX").innerHTML=`<div class="cap">Најдобри времиња</div>`+[11,13,15].map(n=>row(XSIZE_NAME[n],store.best["x:"+n])).join("");
+  $("#ctaS").textContent=S.started&&!S.done?"Продолжи судоку":"Играј судоку";
+  $("#ctaX").textContent=X.g&&!X.done?"Продолжи крстозбор":"Играј крстозбор";
+}
+
+let active="home";
+function pauseIfRunning(g){
+  if(g==="s"&&S.started&&!S.done&&!S.paused&&!S.generating)pauseS();
+  if(g==="x"&&X.g&&!X.done&&!X.paused&&!X.generating)pauseX();
+}
+function showTab(which){
+  if(active!=="home"&&active!==which)pauseIfRunning(active);
+  active=which;
+  $("#homePage").hidden=true;
+  $("#gameTabs").hidden=false;
+  $("#homeBtn").hidden=false;
+  $("#tab-s").setAttribute("aria-selected",which==="s");
+  $("#tab-x").setAttribute("aria-selected",which==="x");
+  $("#game-s").hidden = which!=="s";
+  $("#game-x").hidden = which!=="x";
+  if(which==="s"&&!S.started)newSudoku();
+  if(which==="x"&&!X.g)newCrossword();
+  updateDock();
+}
+function showHome(){
+  if(active!=="home")pauseIfRunning(active);
+  active="home";$("#homePage").hidden=false;$("#gameTabs").hidden=true;
+  $("#game-s").hidden=true;$("#game-x").hidden=true;$("#homeBtn").hidden=true;
+  renderHome();updateDock();
+}
+function route(){
+  const h=location.hash;
+  if(h==="#sudoku")showTab("s");
+  else if(h==="#krstozbor")showTab("x");
+  else showHome();
+}
+window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0);});
+$("#tab-s").addEventListener("click",()=>{location.hash="#sudoku";});
+$("#tab-x").addEventListener("click",()=>{location.hash="#krstozbor";});
+
+/* На телефон контролите се во фиксен док: страницата добива долна маргина колку него. */
+function updateDock(){
+  let h=0;
+  if(mqMobile.matches){
+    const el=active==="s"?$("#stray"):active==="x"?$("#xdock"):null;
+    if(el)h=el.offsetHeight;
+  }
+  document.documentElement.style.setProperty("--dock",h+"px");
+}
+if(window.ResizeObserver){const ro=new ResizeObserver(updateDock);ro.observe($("#stray"));ro.observe($("#xdock"));}
+(mqMobile.addEventListener?mqMobile.addEventListener("change",updateDock):mqMobile.addListener(updateDock));
+
+/* ============================================================
+   Зачувување на играта во тек: по затворање на страницата
+   играта продолжува таму каде што застанала.
+   ============================================================ */
+const GAME_KEY="mk-igri-v1-igri";
+let saveT=null;
+function queueSave(){clearTimeout(saveT);saveT=setTimeout(saveGames,400);}
+function saveGames(){
+  clearTimeout(saveT);
+  const o={};
+  if(S.started&&!S.done&&!S.generating)
+    o.s={sol:S.sol,puz:S.puz,grid:S.grid,notes:S.notes.map(n=>[...n]),items:S.items,catLabel:S.catLabel,
+      catKey:S.catKey,diff:S.diff,hints:S.hints,hintCells:[...S.hintCells],elapsed:nowS()};
+  if(X.g&&!X.done&&!X.generating)
+    o.x={N:X.N,g:X.g,user:X.user,topic:X.topic,revealed:[...X.revealed],reveals:X.reveals,elapsed:nowX(),
+      entries:X.entries.map(e=>({w:e.w,clue:e.clue,dir:e.dir,cells:e.cells,num:e.num}))};
+  try{localStorage.setItem(GAME_KEY,JSON.stringify(o));}catch(e){}
+}
+function restoreGames(){
+  let o=null;
+  try{o=JSON.parse(localStorage.getItem(GAME_KEY));}catch(e){}
+  if(!o||typeof o!=="object")return;
+  try{
+    const s=o.s;
+    if(s&&Array.isArray(s.sol)&&s.sol.length===81&&s.items&&s.items.length===9){
+      if(CATS[s.catKey]||s.catKey==="random")$("#cat").value=s.catKey;
+      if(DIFF_NAME[s.diff])$("#diff").value=s.diff;
+      loadS({sol:s.sol,puz:s.puz,grid:s.grid,notes:s.notes.map(a=>new Set(a)),items:s.items,catLabel:s.catLabel,
+        catKey:s.catKey,diff:s.diff,hints:s.hints,hintCells:new Set(s.hintCells),elapsed:s.elapsed|0});
+      S.paused=true;showPauseVeil(sveil,"resumeS",pauseS,true);setPauseBtn($("#spause"),true);
+    }
+  }catch(e){S.started=false;}
+  try{
+    const x=o.x;
+    if(x&&x.g&&x.user&&Array.isArray(x.entries)&&x.entries.length){
+      if(XTOPIC_NAME[x.topic])$("#xtopic").value=x.topic;
+      if(XSIZE_NAME[x.N])$("#xsize").value=x.N;
+      loadX({N:x.N,g:x.g,user:x.user,topic:x.topic,entries:x.entries,revealed:new Set(x.revealed),
+        reveals:x.reveals|0,elapsed:x.elapsed|0});
+      X.paused=true;showPauseVeil(xveil,"resumeX",pauseX,true);setPauseBtn($("#xpause"),true);
+    }
+  }catch(e){X.g=null;}
+}
+
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden){if(active!=="home")pauseIfRunning(active);saveGames();}
+});
+window.addEventListener("pagehide",saveGames);
+
+/* Ако корисникот не избрал тема, следи ја темата на уредот. */
+const mqDark=matchMedia("(prefers-color-scheme: dark)");
+(mqDark.addEventListener?mqDark.addEventListener("change",e=>{if(!store.theme)applyTheme(e.matches?"dark":"light");}):0);
+
+$("#newSudoku").addEventListener("click",newSudoku);
+$("#spause").addEventListener("click",pauseS);
+$("#sErase").addEventListener("click",eraseS);
+$("#sUndo").addEventListener("click",undoS);
+$("#sHint").addEventListener("click",hintS);
+$("#sNotes").addEventListener("click",()=>{if(!S.started||S.done)return;S.notesMode=!S.notesMode;renderS();});
+
+$("#newCross").addEventListener("click",newCrossword);
+$("#xpause").addEventListener("click",pauseX);
+$("#xCheck").addEventListener("click",checkX);
+$("#xErase").addEventListener("click",eraseX);
+$("#xLetter").addEventListener("click",revealLetter);
+$("#xWord").addEventListener("click",revealWord);
+$("#cluePrev").addEventListener("click",()=>nextEntry(-1));
+$("#clueNext").addEventListener("click",()=>nextEntry(1));
+$("#clueMain").addEventListener("click",()=>{
+  if(xBusy()||X.sel<0)return;
+  const rec=X.cellE.get(X.sel),other=X.dir==="a"?"d":"a";
+  if(rec&&rec[other]!==undefined){X.dir=other;renderX();}
+});
+
+document.addEventListener("keydown",e=>{
+  if(active==="home")return;
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  const t=e.target,tag=t.tagName;
+  if(tag==="SELECT"||tag==="INPUT"||tag==="TEXTAREA")return;
+  const k=e.key;
+  // Enter, Space и Tab на копче, врска или „Како се игра“ ја вршат својата вообичаена работа
+  const onCtl=(tag==="BUTTON"&&!t.classList.contains("cell")&&!t.classList.contains("xc"))||tag==="A"||tag==="SUMMARY";
+  if(onCtl&&(k==="Enter"||k===" "||k==="Tab"))return;
+  if(active==="s"){
+    if(!S.started||S.generating)return;
+    if(k>="1"&&k<="9"){placeS(+k);e.preventDefault();return;}
+    if(k==="Backspace"||k==="Delete"){eraseS();e.preventDefault();return;}
+    if(k==="n"||k==="N"||k==="н"||k==="Н"){if(!sBusy()){S.notesMode=!S.notesMode;renderS();}return;}
+    if(k==="Escape"){if(!sBusy()&&S.sel!==null){S.sel=null;renderS();}return;}
+    if(k===" "){pauseS();e.preventDefault();return;}
+    if(k.startsWith("Arrow")){
+      if(sBusy())return;
+      e.preventDefault();
+      let i=S.sel===null?40:S.sel,r=(i/9)|0,c=i%9;
+      if(k==="ArrowUp")r=(r+8)%9;
+      if(k==="ArrowDown")r=(r+1)%9;
+      if(k==="ArrowLeft")c=(c+8)%9;
+      if(k==="ArrowRight")c=(c+1)%9;
+      S.sel=idx(r,c);renderS();
+    }
+    return;
+  }
+  // крстозбор
+  if(!X.g||X.generating)return;
+  if(k===" "){
+    // празно место го менува правецот (водорамно ↔ исправено)
+    e.preventDefault();
+    if(!xBusy()&&X.sel>=0){const rec=X.cellE.get(X.sel),o=X.dir==="a"?"d":"a";if(rec&&rec[o]!==undefined){X.dir=o;renderX();}}
+    return;
+  }
+  if(k==="Backspace"){backX();e.preventDefault();return;}
+  if(k==="Delete"){eraseX();e.preventDefault();return;}
+  if(k==="Tab"){nextEntry(e.shiftKey?-1:1);e.preventDefault();return;}
+  if(k==="Enter"){nextEntry(1);e.preventDefault();return;}
+  if(k==="ArrowUp"){moveX(-1,0);e.preventDefault();return;}
+  if(k==="ArrowDown"){moveX(1,0);e.preventDefault();return;}
+  if(k==="ArrowLeft"){moveX(0,-1);e.preventDefault();return;}
+  if(k==="ArrowRight"){moveX(0,1);e.preventDefault();return;}
+  let ch=k.length===1?k.toUpperCase():"";
+  if(!AZBUKA.includes(ch))ch=CODE_MAP[e.code]||"";
+  if(ch){typeLetter(ch);e.preventDefault();}
+});
+
+restoreGames();
+route();
+</script>
+</body>
+</html>
